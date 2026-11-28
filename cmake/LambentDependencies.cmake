@@ -47,19 +47,19 @@ set(LAMBENT_DEPS phosphor-libs phosphor-shell-libs phosphor-surface-packs brandi
 
 # The phosphor-libs commit (LGPL-2.1-or-later, phosphor-works/phosphor-libs).
 # A commit, not a release, so VERSION is the commit hash.
-set(LAMBENT_DEP_phosphor-libs_VERSION "85eaa34051c922b6dfe453040a6ef519bf59822b")
-set(LAMBENT_DEP_phosphor-libs_URL "https://github.com/phosphor-works/phosphor-libs/archive/85eaa34051c922b6dfe453040a6ef519bf59822b.tar.gz")
-set(LAMBENT_DEP_phosphor-libs_FILE "phosphor-libs-85eaa34051c922b6dfe453040a6ef519bf59822b.tar.gz")
-set(LAMBENT_DEP_phosphor-libs_SHA256 "2d9895cefbcd2d41503e3ef3d6b5c09fc7fce67f172be229941daac76cd8d717")
+set(LAMBENT_DEP_phosphor-libs_VERSION "8b845199dedebbede06e6de24304cfc54a84d102")
+set(LAMBENT_DEP_phosphor-libs_URL "https://github.com/phosphor-works/phosphor-libs/archive/8b845199dedebbede06e6de24304cfc54a84d102.tar.gz")
+set(LAMBENT_DEP_phosphor-libs_FILE "phosphor-libs-8b845199dedebbede06e6de24304cfc54a84d102.tar.gz")
+set(LAMBENT_DEP_phosphor-libs_SHA256 "1ae994dde75928b402d41ff87f586bf18be7294ffd1cf3e010901998ea90de18")
 
 # The phosphor-shell-libs commit (LGPL-2.1-or-later,
 # phosphor-works/phosphor-shell-libs): the theme, popout and Phosphor.* surface
 # libraries and the system service libraries the shell is built from. Added
 # after phosphor-libs, so the phosphor-libs pin above is the one it uses.
-set(LAMBENT_DEP_phosphor-shell-libs_VERSION "2bde10821ee517a17380d59869677d5907ebfc3d")
-set(LAMBENT_DEP_phosphor-shell-libs_URL "https://github.com/phosphor-works/phosphor-shell-libs/archive/2bde10821ee517a17380d59869677d5907ebfc3d.tar.gz")
-set(LAMBENT_DEP_phosphor-shell-libs_FILE "phosphor-shell-libs-2bde10821ee517a17380d59869677d5907ebfc3d.tar.gz")
-set(LAMBENT_DEP_phosphor-shell-libs_SHA256 "9cdbb0b747969515913a5cdd5ff60f663bf2f959662d90919ee73c6f12f3fc30")
+set(LAMBENT_DEP_phosphor-shell-libs_VERSION "1137d89600cdb13a60e63d991b43587a7845bcab")
+set(LAMBENT_DEP_phosphor-shell-libs_URL "https://github.com/phosphor-works/phosphor-shell-libs/archive/1137d89600cdb13a60e63d991b43587a7845bcab.tar.gz")
+set(LAMBENT_DEP_phosphor-shell-libs_FILE "phosphor-shell-libs-1137d89600cdb13a60e63d991b43587a7845bcab.tar.gz")
+set(LAMBENT_DEP_phosphor-shell-libs_SHA256 "470ce8db28ae85d5c4bab33f719392e6502a607f61f3d21359bc725afb33591e")
 
 # The phosphor-surface-packs commit (LGPL-2.1-or-later with some GPL-3.0-or-later
 # shaders, phosphor-works/phosphor-surface-packs): the surface decoration packs
