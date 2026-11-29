@@ -32,8 +32,8 @@ All notable changes to Lambent are documented in this file. The format is based 
 - The nested test session is a headless labwc or sway compositor with its own session bus and runtime dir, and takes
   screenshots with grim. It no longer needs a PlasmaZones checkout.
 
-- The surface decoration packs come from phosphor-surface-packs and install to `share/phosphor-works/shaders/surface`,
-  shared with the suite's other apps. They were PlasmaZones' before.
+- The surface decoration packs come from phosphor-shader-packs (formerly phosphor-surface-packs) and install to
+  `share/phosphor-works/shaders/surface`, shared with the suite's other apps. They were PlasmaZones' before.
 - Lambent keeps its files in its own folder of the suite, beside the other Phosphor apps' files:
   `~/.config/phosphor-works/lambent/` for the shell tree, appearance, wallpapers, night light and launcher pins,
   `~/.local/share/phosphor-works/lambent/` for the appearance library, and `share/phosphor-works/lambent/` for the

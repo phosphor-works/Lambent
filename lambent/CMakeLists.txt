@@ -275,16 +275,16 @@ include(${branding_SOURCE_DIR}/cmake/PhosphorBranding.cmake)
 phosphor_install_brand_icons(org.phosphor_works.Lambent lambent)
 
 # The surface decoration packs the chrome draws, from the pinned
-# phosphor-surface-packs commit (cmake/LambentDependencies.cmake), fetched in
+# phosphor-shader-packs commit (cmake/LambentDependencies.cmake), fetched in
 # the top-level CMakeLists ahead of the libraries. They install to
 # share/phosphor-works/shaders/surface, where every app of the suite looks for them,
-# so a distribution that packages phosphor-surface-packs on its own turns the
+# so a distribution that packages phosphor-shader-packs on its own turns the
 # install off here. main.cpp hands that subdir to phosphor-surface at startup.
 # The tests read the packs from the source tree, PHOSPHOR_SURFACE_PACKS_DIR.
 option(LAMBENT_INSTALL_SURFACE_PACKS
-       "Install the surface decoration packs (off when the distribution packages phosphor-surface-packs on its own)" ON)
+       "Install the surface decoration packs (off when the distribution packages phosphor-shader-packs on its own)" ON)
 if(LAMBENT_INSTALL_SURFACE_PACKS)
-    phosphor_install_surface_packs()
+    phosphor_install_shader_packs(surface)
 endif()
 target_compile_definitions(lambent PRIVATE LAMBENT_SURFACE_PACKS_DATA_SUBDIR="${PHOSPHOR_SURFACE_PACKS_DATA_SUBDIR}")
 

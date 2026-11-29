@@ -113,13 +113,12 @@ endforeach()
 # ═══════════════════════════════════════════════════════════════════════════════
 
 include(cmake/LambentDependencies.cmake)
-# The surface decoration packs, fetched BEFORE the libraries: phosphor-libs
-# fetches its own pinned copy for its tests unless an app has already set
-# PHOSPHOR_SURFACE_PACKS_DIR, and CPM keeps the first copy declared, so
-# fetching them after the libraries let phosphor-libs' pin decide the packs
-# Lambent compiles and installs.
-lambent_fetch_dependency(phosphor-surface-packs)
-include(${phosphor-surface-packs_SOURCE_DIR}/cmake/PhosphorSurfacePacks.cmake)
+# The shader packs, fetched BEFORE the libraries: phosphor-libs fetches its
+# own pinned surface packs for its tests, and CPM keeps the first copy
+# declared, so fetching them after the libraries let a library's pin decide
+# the packs Lambent compiles and installs.
+lambent_fetch_dependency(phosphor-shader-packs)
+include(${phosphor-shader-packs_SOURCE_DIR}/cmake/PhosphorShaderPacks.cmake)
 # Lambent ships its own copy of the Phosphor libraries: with its name set, the
 # library trees install only their shared libraries, the layer-shell plugin and
 # the notices of the code they compile in, in Lambent's own directories

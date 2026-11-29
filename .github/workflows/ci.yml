@@ -8,7 +8,7 @@
 # phosphor-libs and phosphor-shell-libs come from the commits
 # cmake/LambentDependencies.cmake pins, built with their tests on, and the
 # decoration packs test_shell_chrome resolves against from the
-# phosphor-surface-packs commit it pins.
+# phosphor-shader-packs commit it pins.
 
 name: CI
 
