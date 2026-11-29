@@ -184,7 +184,7 @@ endif()
 # list per shell surface path.
 #
 # It resolves against the real decoration packs, from the pinned
-# phosphor-surface-packs tree (PHOSPHOR_SURFACE_PACKS_DIR, set in
+# phosphor-shader-packs tree (PHOSPHOR_SURFACE_PACKS_DIR, set in
 # lambent/CMakeLists.txt).
 add_executable(test_shell_chrome
     test_shell_chrome.cpp

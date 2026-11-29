@@ -41,14 +41,14 @@ cmake --workflow --preset dev            # configure into build/, build, test
 ctest --test-dir build -R <name>         # one test
 ```
 
-- `test_shell_chrome` resolves against the pinned phosphor-surface-packs tree (`PHOSPHOR_SURFACE_PACKS_DIR`).
+- `test_shell_chrome` resolves against the pinned phosphor-shader-packs tree (`PHOSPHOR_SURFACE_PACKS_DIR`).
 - `PHOSPHOR_PW_TESTS_ALLOW_WRITE=0` keeps the PipeWire smoke test from toggling the host's real sink.
 - `scripts/nested-shell/run-shell.sh [outputs] [width height] [scale]` runs the build-tree shell in a nested headless
   wlroots compositor (labwc or sway, or `LAMBENT_NESTED_COMPOSITOR`) with its own session bus, runtime dir and XDG
   homes, under `$XDG_RUNTIME_DIR/lambent-nested` (`LAMBENT_NESTED_SESSION=<name>` for another). `ctl.sh`,
   `capture.sh` (grim) and `shell.sh` drive it, after sourcing its `env.sh`. Never run the shell, `lambentctl` or
   D-Bus calls against the user's own session.
-- The decoration packs the shell draws are phosphor-surface-packs', installed to `share/phosphor-works/shaders/surface`
+- The decoration packs the shell draws are phosphor-shader-packs', installed to `share/phosphor-works/shaders/surface`
   (`PHOSPHOR_SURFACE_PACKS_DATA_SUBDIR`, set as phosphor-surface's pack subdir at startup).
   `-DLAMBENT_INSTALL_SURFACE_PACKS=OFF` leaves the install to a distribution's own package of them.
 - CI calls the shared C++ CI with the pin file `cmake/LambentDependencies.cmake`. Its Nix job checks that the
@@ -83,7 +83,7 @@ ctest --test-dir build -R <name>         # one test
 The Phosphor libraries are not in this repository. phosphor-libs (placement, rendering, layer-shell, animation,
 config, ipc) and phosphor-shell-libs (theme, popout, the `Phosphor.*` surfaces, the `phosphor-service-*` libraries)
 are built from the commits `cmake/LambentDependencies.cmake` pins, added with CPM as subprojects. The surface
-decoration packs come from the phosphor-surface-packs commit pinned there too.
+decoration packs come from the phosphor-shader-packs commit pinned there too.
 
 - A change to a library is a pull request in that library's repository. The pins are in
   `cmake/LambentDependencies.cmake` and `packaging/nix/package.nix`. The phosphor-libs pin here is the one

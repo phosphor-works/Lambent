@@ -3,7 +3,7 @@
 //
 // ShellChrome turns the decoration tree the daemon publishes into the
 // stage list SurfaceDecoration draws, one stage per installed pack in a
-// surface's enabled chain, against the pinned phosphor-surface-packs tree (LAMBENT_SURFACE_PACKS_DIR).
+// surface's enabled chain, against the pinned phosphor-shader-packs tree (LAMBENT_SURFACE_PACKS_DIR).
 
 #include "ShellChrome.h"
 

@@ -141,7 +141,7 @@ int main(int argc, char* argv[])
 
     // The libraries that take a path from their app get Lambent's: its own
     // folder of the suite in the XDG config and data dirs, and the
-    // decoration packs where phosphor-surface-packs installs them for every
+    // decoration packs where phosphor-shader-packs installs them for every
     // app. Set before anything creates the stores or QML resolves a pack.
     PhosphorSurfaceShaders::setSurfacePackDataSubdir(QStringLiteral(LAMBENT_SURFACE_PACKS_DATA_SUBDIR));
     PhosphorTheme::AppearanceStore::setSingletonPath(PhosphorPaths::appConfigDir()

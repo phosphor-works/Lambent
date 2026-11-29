@@ -47,7 +47,7 @@ The build needs these packages:
 - KF6 Kirigami and KF6 WindowSystem
 - libxkbcommon, libpipewire, polkit-qt6 and PAM
 
-The first configure downloads the pinned phosphor-libs, phosphor-shell-libs, phosphor-surface-packs and branding
+The first configure downloads the pinned phosphor-libs, phosphor-shell-libs, phosphor-shader-packs and branding
 archives (`cmake/LambentDependencies.cmake`) into `.cache/cpm`.
 
 ```sh
@@ -61,7 +61,7 @@ checkouts of the libraries, add these options to the configure:
 - `-DCPM_phosphor-shell-libs_SOURCE=/path/to/phosphor-shell-libs`
 
 The bar and the popouts use the surface decoration packs of
-[phosphor-surface-packs](https://github.com/phosphor-works/phosphor-surface-packs). Lambent installs them to
+[phosphor-shader-packs](https://github.com/phosphor-works/phosphor-shader-packs). Lambent installs them to
 `share/phosphor-works/shaders/surface`, where each app of the suite finds them. A distribution that packages them one
 time for all apps configures with `-DLAMBENT_INSTALL_SURFACE_PACKS=OFF`.
 
