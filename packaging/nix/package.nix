@@ -45,19 +45,19 @@ let
   # fetchurl, not fetchFromGitHub: the pin hashes the archive file itself.
   depsArchives = linkFarm "lambent-deps-archives" [
     {
-      name = "phosphor-libs-a1f2acbbcf692b5acd57a553fe5725ad007406db.tar.gz";
+      name = "phosphor-libs-b9f9b1b55f038c9178a58e1a89dd6798c0372fba.tar.gz";
       path = fetchurl {
-        url = "https://github.com/phosphor-works/phosphor-libs/archive/a1f2acbbcf692b5acd57a553fe5725ad007406db.tar.gz";
-        # sha256 18b940b2bbf923c4bee4aead69795478cd06a09b4821102375a0f0ad677b7327
-        hash = "sha256-GLlAsrv5I8S+5K6taXlUeM0GoJtIIRAjdaDwrWd7cyc=";
+        url = "https://github.com/phosphor-works/phosphor-libs/archive/b9f9b1b55f038c9178a58e1a89dd6798c0372fba.tar.gz";
+        # sha256 f2120c25c5fb56ccacd2d97e3fdd7c3203a5186138b5ad95d4f9bf5e76c7e1ae
+        hash = "sha256-8hIMJcX7Vsys0tl+P918MgOlGGE4ta2V1Pm/XnbH4a4=";
       };
     }
     {
-      name = "phosphor-shell-libs-98bcdc22433cd8f9ffbde3640a32b5721fb6247b.tar.gz";
+      name = "phosphor-shell-libs-d88198bd71be84ca2711d9cf711db058bc2864c8.tar.gz";
       path = fetchurl {
-        url = "https://github.com/phosphor-works/phosphor-shell-libs/archive/98bcdc22433cd8f9ffbde3640a32b5721fb6247b.tar.gz";
-        # sha256 746fa50536eef6112b2a0640e9dca2a7ea2271ea5d17a457930f2ffd63355547
-        hash = "sha256-dG+lBTbu9hErKgZA6dyip+oicepdF6RXkw8v/WM1VUc=";
+        url = "https://github.com/phosphor-works/phosphor-shell-libs/archive/d88198bd71be84ca2711d9cf711db058bc2864c8.tar.gz";
+        # sha256 01aab2870cfdfe5ebc81154c1e294f8f45938e412c3f33788d230d53b678a5e9
+        hash = "sha256-Aaqyhwz9/l68gRVMHilPj0WTjkEsPzN4jSMNU7Z4pek=";
       };
     }
     {
