@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Phosphor Works Team
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 {
   description = "Lambent, a desktop shell with a bar that shows the live window layout";
 
