@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 Phosphor Works Team
+# SPDX-License-Identifier: CC0-1.0
+#
+# Licenses for files that cannot carry an SPDX header.
+
+version = 1
+
+[[annotations]]
+path = [".claude/settings.json", ".github/FUNDING.yml", ".gitignore", "CMakePresets.json", "flake.lock"]
+SPDX-FileCopyrightText = "2026 Phosphor Works Team"
+SPDX-License-Identifier = "CC0-1.0"
+
+# The pictures of the design mockups, taken from the mockups next to them.
+[[annotations]]
+path = "docs/design/mockups-v3/*.png"
+SPDX-FileCopyrightText = "2026 Phosphor Works Team"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# The fixture names its license in a "_comment" string, which REUSE does not
+# read as a tag.
+[[annotations]]
+path = "lambent/tests/two-screens.json"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Phosphor Works Team"
+SPDX-License-Identifier = "GPL-3.0-or-later"
