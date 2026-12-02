@@ -1,108 +1,121 @@
 <!-- SPDX-FileCopyrightText: 2026 Phosphor Works Team -->
-<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: CC0-1.0 -->
 
 # Contributing to Lambent
 
-This page tells contributors how to build Lambent, where its files are, which code style it uses and how to send a
-change.
+This page tells you how to propose a change to Lambent.
+It also tells which licenses apply to your contribution, and how to record your agreement to them. Every
+phosphor-works repository has this page. Only the table of licenses is different.
 
-## Getting started
+## Propose a change
 
-Build Lambent on your computer first. The README gives the packages that the build needs. The short procedure is:
+1. Look for an issue about the change in the [workspace issues](https://github.com/phosphor-works/workspace/issues).
+2. If there is no issue, open one from a [form](https://github.com/phosphor-works/workspace/issues/new/choose).
+3. Before you start large work, wait for a maintainer to answer the issue.
+4. Fork each repository that the change touches.
+5. Make your commits on a branch of each fork.
+6. Open a pull request to `main` of each repository.
+7. In the text of each pull request, link the issue.
 
-```sh
-cmake --workflow --preset dev
-```
+Planned work is an issue in the workspace repository, also when it changes only one repository. The form asks which
+repositories the work changes, and gives the issue its labels. To report a bug, use the Bug form, or open an issue in
+the repository that has the bug. A small fix, such as a spelling correction, does not need an issue.
 
-This command configures a Debug build with tests into `build/`, builds it and runs the tests. The first configure
-downloads the pinned phosphor-libs and phosphor-shell-libs, so it takes some time.
+A maintainer reviews each pull request and merges it when all its checks pass.
 
-A change that also needs a change in one of the libraries is two pull requests. One pull request goes to the
-repository of the library. The other goes to this repository and builds against the library change. To build against
-a local checkout of a library, use one of these options:
+## Licenses
 
-- `-DCPM_phosphor-libs_SOURCE=/path/to/phosphor-libs`
-- `-DCPM_phosphor-shell-libs_SOURCE=/path/to/phosphor-shell-libs`
-
-## Where things are
-
-The application is in `lambent/`.
-
-| Folder | Contents |
+| Part of Lambent | License |
 | --- | --- |
-| `lambent/src/` | The C++ |
-| `lambent/shell/` | The bundled shell QML tree |
-| `lambent/cli/` | `lambentctl` |
-| `lambent/tests/` | The tests |
-| `lambent/data/` | The desktop integration |
+| The application, its tests and its tools | GPL-3.0-or-later |
+| The configuration files, such as `.editorconfig` and `lefthook.yml` | CC0-1.0 |
 
-`cmake/`, `packaging/`, `scripts/` and `docs/` are at the root.
+The header of each file gives its license. A file that cannot hold a header, such as a JSON file, gets its license
+from `REUSE.toml` where the repository has one. When this table and a file disagree, the file is correct. The license
+texts are in `LICENSE`.
 
-## Code style
+- A change to a file is under the license of that file.
+- A new file gets the license of the part that it goes into. When a part has two licenses, use the license of the
+  files that are most similar to the new file. If you are not sure, ask in the pull request.
+- Code that you port from another project keeps the license of that project. That license must be compatible with
+  the license of the part. Also copy the copyright lines of that project into the file.
+- Code that moves from a `GPL-3.0-or-later` file into an `LGPL-2.1-or-later` library gets a different license. The
+  project does this only with the agreement of each person who holds a copyright in that code.
 
-The repository root has a `.clang-format`. Run clang-format on the C++ that you change, and qmlformat on the QML:
+The `tools/sync` script of the workspace repository writes some files, such as `.clang-format` and this page. To
+change one of these files, change its source in the workspace repository.
+
+## Sign off your commits
+
+Each commit must have a `Signed-off-by:` line. With this line, you certify the
+[Developer Certificate of Origin 1.1](https://developercertificate.org/) (DCO) for the commit. The DCO says that you
+have the right to submit the change under the license of the files that it changes.
+
+1. Read the text of the DCO at <https://developercertificate.org/>.
+2. Make each commit with `git commit -s`.
+
+Git adds a line with the name and the email address of your Git configuration:
+
+```text
+Signed-off-by: Your Name <you@example.com>
+```
+
+Use a name that identifies you, and an email address where the project can reach you. The sign-off does not move
+your copyright to the project.
+
+If a commit has no sign-off, add it to each commit of the branch. In these commands, `upstream` is the remote of the
+phosphor-works repository, and `origin` is your fork:
 
 ```sh
-clang-format -i lambent/src/path/to/your/file.cpp
-qmlformat -i lambent/shell/YourFile.qml
+git rebase --signoff upstream/main
+git push --force-with-lease origin BRANCH
 ```
 
-[Lefthook](https://github.com/evilmartians/lefthook) runs both tools on the staged files before each commit. It also
-checks the commit message. To set it up, run `lefthook install` one time.
+## Copyright lines
 
-The main rules are:
+<!-- REUSE-IgnoreStart: the SPDX lines of this section are examples, not the license of this page. -->
 
-- Indent with 4 spaces, not tabs.
-- Put the braces of functions and classes on their own line. Put the braces of control flow on the same line.
-- Put the pointer asterisk with the type: `int* foo` not `int *foo`.
-- Keep lines to 120 characters or fewer.
-- `QT_NO_CAST_FROM_ASCII` is on, so a string constant is a `QStringLiteral`.
+Each file starts with two SPDX lines, in the comment syntax of the file. A new file starts with these lines:
 
-If you are not sure about a rule, look at the existing code and do the same. `CLAUDE.md` has the full set of rules
-for the project.
-
-## License headers
-
-Each source file starts with an SPDX header in this format:
-
-```cpp
-// SPDX-FileCopyrightText: 2026 Your Name
-// SPDX-License-Identifier: GPL-3.0-or-later
+```text
+SPDX-FileCopyrightText: 2026 Phosphor Works Team
+SPDX-License-Identifier: <license>
 ```
 
-If you change an existing file, add your name to the copyright line, or add a new line below the existing lines.
+`<license>` is the license of the part that the file goes into, from the table in "Licenses". Phosphor Works Team is
+the name of the contributors of the project as a group. The Git history records you as the author of your commits.
 
-## Submitting changes
+If you agree to the Phosphor Works Team line, add no line of your own. If you do not agree to it, add your own line
+below it. Do this in each new file and in each changed file that holds your work:
 
-1. Fork the repository.
-2. Create a branch for your work.
-3. Make your changes.
-4. Test your changes. As a minimum, make sure that the build and the tests pass.
-5. Open a pull request.
-
-Keep each commit to one logical change. A commit with one change is easier to review than a commit with many
-unrelated changes.
-
-Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/). A message starts with a type
-(`feat:`, `fix:`, `refactor:`, `docs:`, `build:`, `ci:` or another type) and a short summary. If you need more
-detail, add a blank line and then the detail. A change that users see gets a line under `## Unreleased` in
-`CHANGELOG.md`.
-
-## Testing
-
-The tests are in `lambent/tests/`. The dev preset runs them together with the tests of the libraries:
-
-```sh
-ctest --preset dev
-ctest --test-dir build -R test_bar_controller   # one test
+```text
+SPDX-FileCopyrightText: 2026 Phosphor Works Team
+SPDX-FileCopyrightText: 2026 Your Name <you@example.com>
+SPDX-License-Identifier: <license>
 ```
 
-If you add a feature, add tests for it. If you fix a bug, add a test that finds the bug, if you can.
+The project keeps your line. It removes your line only with your agreement. Do not remove or change the copyright
+lines of other people.
 
-To see a change on the screen without an effect on your own session, use `scripts/nested-shell/run-shell.sh`. It runs
-the shell of the build tree in a nested headless labwc or sway session. That session has its own session bus, runtime
-dir and XDG homes. `ctl.sh` and `capture.sh` in the same folder control the shell and take screenshots with grim.
+<!-- REUSE-IgnoreEnd -->
+
+## Rules for a pull request
+
+The [phosphor-works conventions](https://github.com/phosphor-works/workspace/blob/main/claude/conventions.md) give
+all the rules. A pull request must meet these rules:
+
+| Rule | Conventions |
+| --- | --- |
+| Each commit is one complete change, with a [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) message and a `Signed-off-by:` line. | [Commits](https://github.com/phosphor-works/workspace/blob/main/claude/conventions.md#commits) |
+| The pull request merges by rebase, so each commit goes into `main` as it is. To update the branch, rebase it onto `main` of the phosphor-works repository. Do not merge `main` into the branch. | [How to work](https://github.com/phosphor-works/workspace/blob/main/claude/conventions.md#how-to-work) |
+| A change in two or more repositories is a change set, with the same branch name in each repository. The `tools/change` script of the workspace repository makes the branches and links the pull requests. The libraries merge first. | [The repositories](https://github.com/phosphor-works/workspace/blob/main/claude/conventions.md#the-repositories) |
+| A change to what a library does adds a line under `Unreleased` in the `CHANGELOG.md` of the library repository. | [The repositories](https://github.com/phosphor-works/workspace/blob/main/claude/conventions.md#the-repositories) |
+| The change builds with no warnings, and all tests pass. | [How to work](https://github.com/phosphor-works/workspace/blob/main/claude/conventions.md#how-to-work) |
+| Each new file starts with the SPDX lines of "Copyright lines". | [Licenses](https://github.com/phosphor-works/workspace/blob/main/claude/conventions.md#licenses) |
+| All text is in controlled English, after ASD-STE100. This includes comments, commit messages and the text of the pull request. | [Writing](https://github.com/phosphor-works/workspace/blob/main/claude/conventions.md#writing) |
+| The C++ and QML have the shared format. The shared Git hooks format the staged files and check the commit message. To set them up, run `lefthook install` one time in each checkout. | [C++ and QML](https://github.com/phosphor-works/workspace/blob/main/claude/conventions.md#c-and-qml) |
 
 ## Questions
 
-If you have a problem or want to discuss a change, open an issue. The project has no mailing list or chat channel.
+- To ask about a change, write a comment on its issue or its pull request.
+- To ask about something else, use the [phosphor-works Discord](https://discord.gg/9CQzAptdJ5).

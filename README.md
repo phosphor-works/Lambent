@@ -72,8 +72,10 @@ time for all apps configures with `-DLAMBENT_INSTALL_SURFACE_PACKS=OFF`.
 ## Contributing
 
 The application is in `lambent/`. The C++ is in `src/`, the bundled shell tree is in `shell/`, `lambentctl` is in
-`cli/` and the tests are in `tests/`. `CONTRIBUTING.md` gives the code style, the pre-commit hooks and how to send a
-change. `CHANGELOG.md` records the changes.
+`cli/` and the tests are in `tests/`. To see a change on the screen, run `scripts/nested-shell/run-shell.sh`. It
+starts the shell of the build tree in a nested headless labwc or sway session, with its own session bus.
+[CONTRIBUTING.md](CONTRIBUTING.md) tells how to propose a change, which licenses apply, and how to sign off your
+commits. `CHANGELOG.md` records the changes.
 
 ## License
 
