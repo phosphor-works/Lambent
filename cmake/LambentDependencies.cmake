@@ -47,19 +47,19 @@ set(LAMBENT_DEPS phosphor-libs phosphor-shell-libs phosphor-shader-packs brandin
 
 # The phosphor-libs commit (LGPL-2.1-or-later, phosphor-works/phosphor-libs).
 # A commit, not a release, so VERSION is the commit hash.
-set(LAMBENT_DEP_phosphor-libs_VERSION "03f78403efbcaf210c7782fd89a7831817b472d4")
-set(LAMBENT_DEP_phosphor-libs_URL "https://github.com/phosphor-works/phosphor-libs/archive/03f78403efbcaf210c7782fd89a7831817b472d4.tar.gz")
-set(LAMBENT_DEP_phosphor-libs_FILE "phosphor-libs-03f78403efbcaf210c7782fd89a7831817b472d4.tar.gz")
-set(LAMBENT_DEP_phosphor-libs_SHA256 "e4067066fa36cb65681f8d9c3d28da44ff8d6f4352c909b70d00c50a4d06fb07")
+set(LAMBENT_DEP_phosphor-libs_VERSION "f07072a3f69096e65a25b95b7b69d52ccc88e1fe")
+set(LAMBENT_DEP_phosphor-libs_URL "https://github.com/phosphor-works/phosphor-libs/archive/f07072a3f69096e65a25b95b7b69d52ccc88e1fe.tar.gz")
+set(LAMBENT_DEP_phosphor-libs_FILE "phosphor-libs-f07072a3f69096e65a25b95b7b69d52ccc88e1fe.tar.gz")
+set(LAMBENT_DEP_phosphor-libs_SHA256 "77c9c6ab07f4dc2e2af5e115ce4b8c0808bb3900a2a39e798fabc9b08550bae9")
 
 # The phosphor-shell-libs commit (LGPL-2.1-or-later,
 # phosphor-works/phosphor-shell-libs): the theme, popout and Phosphor.* surface
 # libraries and the system service libraries the shell is built from. Added
 # after phosphor-libs, so the phosphor-libs pin above is the one it uses.
-set(LAMBENT_DEP_phosphor-shell-libs_VERSION "5986aa090673f508d8d720b710f154ab98d01240")
-set(LAMBENT_DEP_phosphor-shell-libs_URL "https://github.com/phosphor-works/phosphor-shell-libs/archive/5986aa090673f508d8d720b710f154ab98d01240.tar.gz")
-set(LAMBENT_DEP_phosphor-shell-libs_FILE "phosphor-shell-libs-5986aa090673f508d8d720b710f154ab98d01240.tar.gz")
-set(LAMBENT_DEP_phosphor-shell-libs_SHA256 "b6b96f58092c5f3ccc3c427ee87e68b227346065060ec29dea315e9d4fc449f2")
+set(LAMBENT_DEP_phosphor-shell-libs_VERSION "5a323c623b17f957b29aac628339c9b2b3e29316")
+set(LAMBENT_DEP_phosphor-shell-libs_URL "https://github.com/phosphor-works/phosphor-shell-libs/archive/5a323c623b17f957b29aac628339c9b2b3e29316.tar.gz")
+set(LAMBENT_DEP_phosphor-shell-libs_FILE "phosphor-shell-libs-5a323c623b17f957b29aac628339c9b2b3e29316.tar.gz")
+set(LAMBENT_DEP_phosphor-shell-libs_SHA256 "1c63b9ff7d1ea6627d3e293450458700625be571bc7e2eb8e01fe66f88294885")
 
 # The phosphor-shader-packs commit (LGPL-2.1-or-later with some GPL-3.0-or-later
 # shaders, phosphor-works/phosphor-shader-packs): the surface decoration packs
@@ -244,6 +244,21 @@ macro(_lambent_add_library_tree name ref)
     endif()
 endmacro()
 
+# A package build that builds phosphor-libs on its own, from the commit pinned
+# above, turns this on: Lambent and phosphor-shell-libs then link that
+# installed phosphor-libs, and the tree is not built. The Nix package does this
+# (packaging/nix/package.nix), so that phosphor-libs is a derivation of its
+# own, which CI caches. Nothing checks the commit of the installed libraries:
+# the build that installs them must take the pin from this file.
+option(PHOSPHOR_LIBS_INSTALLED
+    "Link an installed phosphor-libs, built from the pinned commit, instead of building the pinned tree" OFF)
+# The CMake packages of the installed phosphor-libs that Lambent links. Each
+# finds the packages that it needs itself, and each library of
+# phosphor-shell-libs finds those that it links.
+set(LAMBENT_PHOSPHOR_PACKAGES
+    PhosphorAnimation PhosphorControl PhosphorIpc PhosphorLayer PhosphorPaths PhosphorProtocol PhosphorRegistry
+    PhosphorRules PhosphorServiceIdle PhosphorShaders PhosphorSurface PhosphorSurfaceQuick PhosphorWayland)
+
 # lambent_add_phosphor_libraries()
 #
 # Adds phosphor-libs, then phosphor-shell-libs, as subprojects, so every
@@ -254,10 +269,26 @@ endmacro()
 # modules (PhosphorTestIsolation, PhosphorTestPch) on CMAKE_MODULE_PATH. Call it
 # from the top-level CMakeLists, once ECM, Qt and the compile definitions every
 # library must share are set up.
+#
+# With PHOSPHOR_LIBS_INSTALLED, it finds the installed packages of
+# phosphor-libs instead (LAMBENT_PHOSPHOR_PACKAGES), and only unpacks the
+# pinned tree, for its CMake modules (the install functions and the test
+# helpers). Lambent then installs no copy of those libraries. Their
+# layer-shell plugin is in Qt's plugin directory of that installation, where
+# the wrapper of the Nix package points Qt.
 macro(lambent_add_phosphor_libraries)
-    _lambent_add_library_tree(phosphor-libs "${PHOSPHOR_LIBS_GIT_REF}")
-    if(NOT TARGET PhosphorIpc)
-        message(FATAL_ERROR "phosphor-libs at ${phosphor-libs_SOURCE_DIR} declared no PhosphorIpc target")
+    if(PHOSPHOR_LIBS_INSTALLED)
+        foreach(_lambent_package IN LISTS LAMBENT_PHOSPHOR_PACKAGES)
+            find_package(${_lambent_package} CONFIG REQUIRED)
+        endforeach()
+        message(STATUS "Lambent: links the installed phosphor-libs in ${PhosphorPaths_DIR}")
+        lambent_fetch_dependency(phosphor-libs)
+        set(PHOSPHOR_LIBS_CMAKE_DIR "${phosphor-libs_SOURCE_DIR}/cmake")
+    else()
+        _lambent_add_library_tree(phosphor-libs "${PHOSPHOR_LIBS_GIT_REF}")
+        if(NOT TARGET PhosphorIpc)
+            message(FATAL_ERROR "phosphor-libs at ${phosphor-libs_SOURCE_DIR} declared no PhosphorIpc target")
+        endif()
     endif()
     _lambent_add_library_tree(phosphor-shell-libs "${PHOSPHOR_SHELL_LIBS_GIT_REF}")
     if(NOT TARGET PhosphorShell)
