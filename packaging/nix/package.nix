@@ -4,8 +4,9 @@
 # The Lambent package: the lambent binary, lambentctl, the bundled shell tree,
 # the desktop integration, and the phosphor-libs and phosphor-shell-libs
 # libraries it is built with, from the commits cmake/LambentDependencies.cmake
-# pins. `withTests` builds and runs the test suite (the libraries' included) in
-# the sandbox, which is what the flake's `checks.<system>.tests` does.
+# pins. The package builds and runs the test suite (the libraries' included) in
+# the sandbox, and the flake's `checks.<system>.tests` is the same derivation.
+# `withTests = false` builds it with no tests.
 {
   lib,
   stdenv,
@@ -31,7 +32,7 @@
   dejavu_fonts,
   src,
   version,
-  withTests ? false,
+  withTests ? true,
 }:
 
 let
@@ -99,7 +100,7 @@ let
   ]);
 in
 stdenv.mkDerivation {
-  pname = if withTests then "lambent-tests" else "lambent";
+  pname = "lambent";
   inherit version src;
 
   nativeBuildInputs = [

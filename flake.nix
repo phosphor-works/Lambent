@@ -28,27 +28,30 @@
         if m == null then throw "no project(Lambent VERSION ...) in CMakeLists.txt" else builtins.head m;
 
       package =
-        pkgs: withTests:
+        pkgs:
         pkgs.callPackage ./packaging/nix/package.nix {
-          inherit version withTests;
+          inherit version;
           src = self;
         };
     in
     {
       packages = forAllSystems (pkgs: {
-        lambent = package pkgs false;
-        default = package pkgs false;
+        lambent = package pkgs;
+        default = package pkgs;
       });
 
       # `nix flake check` builds Lambent and the libraries it is built with,
       # and runs the whole test suite.
+      # The check is the package: the package runs the tests when it builds.
+      # Then `nix build` installs the build that passed them, and CI builds
+      # it once, not twice.
       checks = forAllSystems (pkgs: {
-        tests = package pkgs true;
+        tests = package pkgs;
       });
 
       devShells = forAllSystems (pkgs: {
         default = pkgs.mkShell {
-          inputsFrom = [ (package pkgs true) ];
+          inputsFrom = [ (package pkgs) ];
           packages = [
             pkgs.ccache
             pkgs.clang-tools
