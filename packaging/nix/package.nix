@@ -2,14 +2,22 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # The Lambent package: the lambent binary, lambentctl, the bundled shell tree,
-# the desktop integration, and the phosphor-libs and phosphor-shell-libs
-# libraries it is built with, from the commits cmake/LambentDependencies.cmake
-# pins. The package builds and runs the test suite (the libraries' included) in
-# the sandbox, and the flake's `checks.<system>.tests` is the same derivation.
+# the desktop integration, and the phosphor-shell-libs libraries it is built
+# with, from the commit cmake/LambentDependencies.cmake pins. It links the
+# Phosphor libraries of the phosphor-libs commit pinned there, which
+# phosphor-libs.nix builds as a derivation of their own
+# (passthru.phosphorLibs). The package builds and runs the test suite in the
+# sandbox, and the flake's `checks.<system>.tests` is the same derivation.
 # `withTests = false` builds it with no tests.
+#
+# passthru.dependencies holds every derivation that the package builds from
+# pinned sources and that is not Lambent itself: the Phosphor libraries and
+# the archives. The Nix job of the shared CI caches it, so a run that changes
+# only Lambent does not build phosphor-libs.
 {
   lib,
   stdenv,
+  callPackage,
   fetchurl,
   linkFarm,
   cmake,
@@ -37,28 +45,29 @@
 
 let
   # The phosphor-libs, phosphor-shell-libs and phosphor-shader-packs commits
-  # and the branding release cmake/LambentDependencies.cmake pins, and the Luau
-  # and jsoncons archives the phosphor-libs commit pins in its
-  # cmake/PhosphorDependencies.cmake. The sandbox has no network, so they are
-  # fetched here as fixed-output derivations and handed to CMake as one
-  # directory (PHOSPHOR_DEPS_ARCHIVES), each under the FILE name its pin gives
-  # it. CMake checks each against the pin's hash again before unpacking it.
-  # fetchurl, not fetchFromGitHub: the pin hashes the archive file itself.
+  # and the branding release cmake/LambentDependencies.cmake pins. The sandbox
+  # has no network, so they are fetched here as fixed-output derivations and
+  # handed to CMake as one directory (PHOSPHOR_DEPS_ARCHIVES), each under the
+  # FILE name its pin gives it. CMake checks each against the pin's hash again
+  # before unpacking it. fetchurl, not fetchFromGitHub: the pin hashes the
+  # archive file itself. The phosphor-libs archive is the source of the
+  # Phosphor libraries below, and the build reads its CMake modules.
+  phosphorLibsArchive = {
+    name = "phosphor-libs-f07072a3f69096e65a25b95b7b69d52ccc88e1fe.tar.gz";
+    path = fetchurl {
+      url = "https://github.com/phosphor-works/phosphor-libs/archive/f07072a3f69096e65a25b95b7b69d52ccc88e1fe.tar.gz";
+      # sha256 77c9c6ab07f4dc2e2af5e115ce4b8c0808bb3900a2a39e798fabc9b08550bae9
+      hash = "sha256-d8nGqwf03C4q9eEVzkuMCAi7OQCio555j6vJsIVQuuk=";
+    };
+  };
   depsArchives = linkFarm "lambent-deps-archives" [
+    phosphorLibsArchive
     {
-      name = "phosphor-libs-03f78403efbcaf210c7782fd89a7831817b472d4.tar.gz";
+      name = "phosphor-shell-libs-5a323c623b17f957b29aac628339c9b2b3e29316.tar.gz";
       path = fetchurl {
-        url = "https://github.com/phosphor-works/phosphor-libs/archive/03f78403efbcaf210c7782fd89a7831817b472d4.tar.gz";
-        # sha256 e4067066fa36cb65681f8d9c3d28da44ff8d6f4352c909b70d00c50a4d06fb07
-        hash = "sha256-5AZwZvo2y2VoH42cPSjaRP+Nb0NSyQm3DQDFCk0G+wc=";
-      };
-    }
-    {
-      name = "phosphor-shell-libs-5986aa090673f508d8d720b710f154ab98d01240.tar.gz";
-      path = fetchurl {
-        url = "https://github.com/phosphor-works/phosphor-shell-libs/archive/5986aa090673f508d8d720b710f154ab98d01240.tar.gz";
-        # sha256 b6b96f58092c5f3ccc3c427ee87e68b227346065060ec29dea315e9d4fc449f2
-        hash = "sha256-trlvWAksXzzMPEJ+6H5osic0YGUGDsKd6jFenU/ESfI=";
+        url = "https://github.com/phosphor-works/phosphor-shell-libs/archive/5a323c623b17f957b29aac628339c9b2b3e29316.tar.gz";
+        # sha256 1c63b9ff7d1ea6627d3e293450458700625be571bc7e2eb8e01fe66f88294885
+        hash = "sha256-HGO5/30epmJ9Pik0UEWHAGJb5XG8fi644B/mb4gpSIU=";
       };
     }
     {
@@ -77,23 +86,34 @@ let
         hash = "sha256-1uySYdQ5EUj1wh37Ar5BAhTULqZ18VWKgmBC1j9JUJQ=";
       };
     }
-    {
-      name = "luau-0.745.tar.gz";
-      path = fetchurl {
-        url = "https://github.com/luau-lang/luau/archive/refs/tags/0.745.tar.gz";
-        # sha256 53c22773bace6cabbabaead576fbc08d11a0317fce11a3dbf9d027dda6849248
-        hash = "sha256-U8Inc7rObKu6uurVdvvAjRGgMX/OEaPb+dAn3aaEkkg=";
-      };
-    }
-    {
-      name = "jsoncons-1.10.0.tar.gz";
-      path = fetchurl {
-        url = "https://github.com/danielaparker/jsoncons/archive/refs/tags/v1.10.0.tar.gz";
-        # sha256 c829350a2eece662beb378143e2ab1c1cbb07d703687bf168626665a8a7d8bc1
-        hash = "sha256-yCk1Ci7s5mK+s3gUPiqxwcuwfXA2h78WhiZmWop9i8E=";
-      };
-    }
   ];
+
+  # The Phosphor libraries, from the pinned phosphor-libs archive, with the
+  # Luau and jsoncons archives that the pinned commit pins in its
+  # cmake/PhosphorDependencies.cmake.
+  phosphorLibs = callPackage ./phosphor-libs.nix {
+    src = phosphorLibsArchive.path;
+    # The pinned commit.
+    version = lib.removeSuffix ".tar.gz" (lib.removePrefix "phosphor-libs-" phosphorLibsArchive.name);
+    archives = linkFarm "phosphor-libs-deps-archives" [
+      {
+        name = "luau-0.745.tar.gz";
+        path = fetchurl {
+          url = "https://github.com/luau-lang/luau/archive/refs/tags/0.745.tar.gz";
+          # sha256 53c22773bace6cabbabaead576fbc08d11a0317fce11a3dbf9d027dda6849248
+          hash = "sha256-U8Inc7rObKu6uurVdvvAjRGgMX/OEaPb+dAn3aaEkkg=";
+        };
+      }
+      {
+        name = "jsoncons-1.10.0.tar.gz";
+        path = fetchurl {
+          url = "https://github.com/danielaparker/jsoncons/archive/refs/tags/v1.10.0.tar.gz";
+          # sha256 c829350a2eece662beb378143e2ab1c1cbb07d703687bf168626665a8a7d8bc1
+          hash = "sha256-yCk1Ci7s5mK+s3gUPiqxwcuwfXA2h78WhiZmWop9i8E=";
+        };
+      }
+    ];
+  };
   trayFixturePython = python3.withPackages (ps: [
     ps.dbus-python
     ps.pygobject3
@@ -110,13 +130,15 @@ stdenv.mkDerivation {
     kdePackages.extra-cmake-modules
     wayland-scanner
     # Wraps lambent and lambentctl so they find every Qt input's plugins and
-    # QML modules (QtQuick, Controls, Kirigami, each in its own store path), and
-    # collects those directories into qtWrapperArgs, which preCheck turns into
-    # the test environment.
+    # QML modules (QtQuick, Controls, Kirigami, each in its own store path),
+    # the layer-shell plugin of phosphorLibs too, and collects those
+    # directories into qtWrapperArgs, which preCheck turns into the test
+    # environment.
     qt6.wrapQtAppsHook
   ];
 
   buildInputs = [
+    phosphorLibs
     qt6.qtbase
     qt6.qtdeclarative
     qt6.qtshadertools
@@ -159,6 +181,7 @@ stdenv.mkDerivation {
     "-DCMAKE_BUILD_TYPE=Release"
     "-DBUILD_TESTING=${if withTests then "ON" else "OFF"}"
     "-DPHOSPHOR_DEPS_ARCHIVES=${depsArchives}"
+    "-DPHOSPHOR_LIBS_INSTALLED=ON"
   ]
   # The interpreter the tray tests launch their fixture with, named so CMake
   # cannot pick another Python on PATH that lacks the modules.
@@ -192,6 +215,20 @@ stdenv.mkDerivation {
     export HOME="$(mktemp -d)"
     export CTEST_OUTPUT_ON_FAILURE=1
   '';
+
+  passthru = {
+    inherit phosphorLibs;
+    dependencies = linkFarm "lambent-dependencies" [
+      {
+        name = "phosphor-libs";
+        path = phosphorLibs;
+      }
+      {
+        name = "archives";
+        path = depsArchives;
+      }
+    ];
+  };
 
   meta = {
     description = "A desktop shell with a bar that shows the live window layout";
