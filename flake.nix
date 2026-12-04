@@ -50,8 +50,12 @@
       });
 
       devShells = forAllSystems (pkgs: {
+        # The inputs of the shell libraries too: the presets build their tree.
         default = pkgs.mkShell {
-          inputsFrom = [ (package pkgs) ];
+          inputsFrom = [
+            (package pkgs)
+            (package pkgs).phosphorShellLibs
+          ];
           packages = [
             pkgs.ccache
             pkgs.clang-tools

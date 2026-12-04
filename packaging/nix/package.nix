@@ -1,19 +1,20 @@
 # SPDX-FileCopyrightText: 2026 Phosphor Works Team
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# The Lambent package: the lambent binary, lambentctl, the bundled shell tree,
-# the desktop integration, and the phosphor-shell-libs libraries it is built
-# with, from the commit cmake/LambentDependencies.cmake pins. It links the
-# Phosphor libraries of the phosphor-libs commit pinned there, which
-# phosphor-libs.nix builds as a derivation of their own
-# (passthru.phosphorLibs). The package builds and runs the test suite in the
-# sandbox, and the flake's `checks.<system>.tests` is the same derivation.
-# `withTests = false` builds it with no tests.
+# The Lambent package: the lambent binary, lambentctl, the bundled shell tree
+# and the desktop integration. It links the Phosphor libraries of the
+# phosphor-libs and phosphor-shell-libs commits that
+# cmake/LambentDependencies.cmake pins, which phosphor-libs.nix and
+# phosphor-shell-libs.nix build as derivations of their own
+# (passthru.phosphorLibs and passthru.phosphorShellLibs). The package builds
+# and runs the test suite in the sandbox, and the flake's
+# `checks.<system>.tests` is the same derivation. `withTests = false` builds
+# it with no tests.
 #
 # passthru.dependencies holds every derivation that the package builds from
 # pinned sources and that is not Lambent itself: the Phosphor libraries and
 # the archives. The Nix job of the shared CI caches it, so a run that changes
-# only Lambent does not build phosphor-libs.
+# only Lambent builds neither phosphor-libs nor phosphor-shell-libs.
 {
   lib,
   stdenv,
@@ -30,12 +31,6 @@
   libxkbcommon,
   vulkan-headers,
   dbus,
-  pipewire,
-  pam,
-  ddcutil,
-  python3,
-  glib,
-  gobject-introspection,
   makeFontsConf,
   dejavu_fonts,
   src,
@@ -46,12 +41,13 @@
 let
   # The phosphor-libs, phosphor-shell-libs and phosphor-shader-packs commits
   # and the branding release cmake/LambentDependencies.cmake pins. The sandbox
-  # has no network, so they are fetched here as fixed-output derivations and
-  # handed to CMake as one directory (PHOSPHOR_DEPS_ARCHIVES), each under the
-  # FILE name its pin gives it. CMake checks each against the pin's hash again
+  # has no network, so they are fetched here as fixed-output derivations.
+  # CMake takes them as one directory (PHOSPHOR_DEPS_ARCHIVES), each under the
+  # FILE name its pin gives it, and checks each against the pin's hash again
   # before unpacking it. fetchurl, not fetchFromGitHub: the pin hashes the
-  # archive file itself. The phosphor-libs archive is the source of the
-  # Phosphor libraries below, and the build reads its CMake modules.
+  # archive file itself. The phosphor-libs and phosphor-shell-libs archives are
+  # the sources of the Phosphor libraries below. Of the two, Lambent's own
+  # build reads only the CMake modules of phosphor-libs.
   phosphorLibsArchive = {
     name = "phosphor-libs-f07072a3f69096e65a25b95b7b69d52ccc88e1fe.tar.gz";
     path = fetchurl {
@@ -60,16 +56,16 @@ let
       hash = "sha256-d8nGqwf03C4q9eEVzkuMCAi7OQCio555j6vJsIVQuuk=";
     };
   };
+  phosphorShellLibsArchive = {
+    name = "phosphor-shell-libs-4a1e9bd76b0f46ea87423a93ef47e2656fbe2b50.tar.gz";
+    path = fetchurl {
+      url = "https://github.com/phosphor-works/phosphor-shell-libs/archive/4a1e9bd76b0f46ea87423a93ef47e2656fbe2b50.tar.gz";
+      # sha256 89fa4c15c06d53bb839eb3ffd76701c0e2e0fb09e8631f689fd032fe0605160e
+      hash = "sha256-ifpMFcBtU7uDnrP/12cBwOLg+wnoYx9on9Ay/gYFFg4=";
+    };
+  };
   depsArchives = linkFarm "lambent-deps-archives" [
     phosphorLibsArchive
-    {
-      name = "phosphor-shell-libs-5a323c623b17f957b29aac628339c9b2b3e29316.tar.gz";
-      path = fetchurl {
-        url = "https://github.com/phosphor-works/phosphor-shell-libs/archive/5a323c623b17f957b29aac628339c9b2b3e29316.tar.gz";
-        # sha256 1c63b9ff7d1ea6627d3e293450458700625be571bc7e2eb8e01fe66f88294885
-        hash = "sha256-HGO5/30epmJ9Pik0UEWHAGJb5XG8fi644B/mb4gpSIU=";
-      };
-    }
     {
       name = "phosphor-shader-packs-45011e148981bfdb9ba6990786bbad9009c4bcc1.tar.gz";
       path = fetchurl {
@@ -114,10 +110,17 @@ let
       }
     ];
   };
-  trayFixturePython = python3.withPackages (ps: [
-    ps.dbus-python
-    ps.pygobject3
-  ]);
+
+  # The shell libraries, from the pinned phosphor-shell-libs archive, linked
+  # with the phosphor-libs derivation above. The phosphor-libs archive gives
+  # them the CMake modules of that tree.
+  phosphorShellLibs = callPackage ./phosphor-shell-libs.nix {
+    inherit phosphorLibs;
+    src = phosphorShellLibsArchive.path;
+    # The pinned commit.
+    version = lib.removeSuffix ".tar.gz" (lib.removePrefix "phosphor-shell-libs-" phosphorShellLibsArchive.name);
+    archives = linkFarm "phosphor-shell-libs-deps-archives" [ phosphorLibsArchive ];
+  };
 in
 stdenv.mkDerivation {
   pname = "lambent";
@@ -139,6 +142,7 @@ stdenv.mkDerivation {
 
   buildInputs = [
     phosphorLibs
+    phosphorShellLibs
     qt6.qtbase
     qt6.qtdeclarative
     qt6.qtshadertools
@@ -148,44 +152,27 @@ stdenv.mkDerivation {
     # Qt declares QVulkanInstance only with the Vulkan headers present, and
     # phosphor-surfaces uses it when Qt has Vulkan, as nixpkgs' Qt does.
     vulkan-headers
-    # The shell libraries draw their icons through Kirigami.
+    # The shell draws its icons through Kirigami.
     kdePackages.kirigami
-    # phosphor-shell-lock reads the keyboard layout and Caps Lock from the
-    # seat's keymap.
+    # The package of phosphor-shell-lock finds xkbcommon, which its static QML
+    # module links.
     libxkbcommon
     # Lambent's own: KWindowSystem for the notification centre's activation
     # tokens.
     kdePackages.kwindowsystem
-    # The service libraries' system interfaces: PipeWire, polkit-qt6, PAM, and
-    # ddcutil for phosphor-service-brightness's optional external-monitor
-    # backend.
-    pipewire
-    kdePackages.polkit-qt-1
-    pam
-    ddcutil
   ];
 
   # dbus-run-session gives each test a private session bus
-  # (cmake/PhosphorTestIsolation.cmake). The tray tests run a fixture of real
-  # StatusNotifierItem apps (libs/phosphor-shell-bar/tests/tray-fixture.py)
-  # through a Python with dbus-python and PyGObject, which reaches GLib
-  # through gobject-introspection.
-  nativeCheckInputs = [
-    dbus
-    trayFixturePython
-    gobject-introspection
-  ];
-  checkInputs = [ glib ];
+  # (cmake/PhosphorTestIsolation.cmake).
+  nativeCheckInputs = [ dbus ];
 
   cmakeFlags = [
     "-DCMAKE_BUILD_TYPE=Release"
     "-DBUILD_TESTING=${if withTests then "ON" else "OFF"}"
     "-DPHOSPHOR_DEPS_ARCHIVES=${depsArchives}"
     "-DPHOSPHOR_LIBS_INSTALLED=ON"
-  ]
-  # The interpreter the tray tests launch their fixture with, named so CMake
-  # cannot pick another Python on PATH that lacks the modules.
-  ++ lib.optional withTests "-DPython3_EXECUTABLE=${trayFixturePython.interpreter}";
+    "-DPHOSPHOR_SHELL_LIBS_INSTALLED=ON"
+  ];
 
   doCheck = withTests;
   # The tests run uninstalled, from the build tree, so nothing wraps them.
@@ -206,9 +193,6 @@ stdenv.mkDerivation {
       fi
     done
     export NIXPKGS_QT6_QML_IMPORT_PATH QT_PLUGIN_PATH
-    # GLib's typelibs, for the tray fixture's `from gi.repository import GLib`.
-    addToSearchPath GI_TYPELIB_PATH "${glib.out}/lib/girepository-1.0"
-    export GI_TYPELIB_PATH
     # One real font family, so the theme's font tests resolve an installed face.
     export FONTCONFIG_FILE=${makeFontsConf { fontDirectories = [ dejavu_fonts ]; }}
     export QT_QPA_PLATFORM=offscreen
@@ -217,11 +201,15 @@ stdenv.mkDerivation {
   '';
 
   passthru = {
-    inherit phosphorLibs;
+    inherit phosphorLibs phosphorShellLibs;
     dependencies = linkFarm "lambent-dependencies" [
       {
         name = "phosphor-libs";
         path = phosphorLibs;
+      }
+      {
+        name = "phosphor-shell-libs";
+        path = phosphorShellLibs;
       }
       {
         name = "archives";
