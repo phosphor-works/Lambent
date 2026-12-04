@@ -47,4 +47,8 @@ jobs:
         plugins=$(grep -a -o -E '/nix/store/[a-z0-9]{32}-phosphor-libs-[0-9a-f]{40}/lib/qt-6/plugins' result/bin/lambent | head -n 1)
         test -n "$plugins" || { echo "::error::the wrapper of lambent names no plugin directory of phosphor-libs"; exit 1; }
         ls "$plugins"/wayland-shell-integration/*phosphorwayland* || { echo "::error::$plugins has no layer-shell plugin"; exit 1; }
+        # The shell libraries are a derivation of their own too, which lambent
+        # loads its service libraries from.
+        grep -a -q -E '/nix/store/[a-z0-9]{32}-phosphor-shell-libs-[0-9a-f]{40}/lib' result/bin/.lambent-wrapped \
+          || { echo "::error::lambent loads no library of a phosphor-shell-libs derivation"; exit 1; }
         QT_QPA_PLATFORM=offscreen result/bin/lambent --version

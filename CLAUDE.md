@@ -89,10 +89,14 @@ decoration packs come from the phosphor-shader-packs commit pinned there too.
 - A change to a library is a pull request in that library's repository. The pins are in
   `cmake/LambentDependencies.cmake` and `packaging/nix/package.nix`. The phosphor-libs pin here is the one
   phosphor-shell-libs builds against, so move both when the shell libraries need a newer phosphor-libs.
-- The Nix package builds the pinned phosphor-libs as a derivation of its own (`packaging/nix/phosphor-libs.nix`) and
-  links it with `-DPHOSPHOR_LIBS_INSTALLED=ON`: no private copy, and the layer-shell plugin comes from Qt's plugin
-  path. Every other build embeds the tree. `LAMBENT_PHOSPHOR_PACKAGES` in `cmake/LambentDependencies.cmake` lists
-  the packages that the Nix build finds, so a new phosphor-libs library that Lambent links goes there too.
+- The Nix package builds the pinned phosphor-libs and phosphor-shell-libs as derivations of their own
+  (`packaging/nix/phosphor-libs.nix`, `packaging/nix/phosphor-shell-libs.nix`) and links them with
+  `-DPHOSPHOR_LIBS_INSTALLED=ON` and `-DPHOSPHOR_SHELL_LIBS_INSTALLED=ON`: no private copy, and the layer-shell plugin
+  comes from Qt's plugin path. Every other build embeds the trees. `LAMBENT_PHOSPHOR_PACKAGES` and
+  `LAMBENT_SHELL_LIBS_PACKAGES` in `cmake/LambentDependencies.cmake` list the packages that the Nix build finds, so a
+  new library that Lambent links goes there too. Link a STATIC QML module of a library by its namespaced name
+  (`PhosphorShellBar::PhosphorShellBarQml`) and its plugin by the name that Qt gives it (`PhosphorShellBarQmlplugin`):
+  both names exist in the tree and in the installed packages.
 - `${PHOSPHOR_LIBS_CMAKE_DIR}` holds the shared test helpers (`PhosphorTestIsolation`, `PhosphorTestPch`).
 
 ## Where things are

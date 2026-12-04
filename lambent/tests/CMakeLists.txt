@@ -171,10 +171,10 @@ if(TARGET PhosphorShellPicker::PhosphorShellPickerQml)
     target_link_libraries(test_shell_appearance_entry PRIVATE
         Qt6::Test Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick
         PhosphorPaths::PhosphorPaths PhosphorLayer::PhosphorLayer PhosphorShell::PhosphorShell
-        PhosphorShellPickerQml PhosphorShellPickerQmlplugin
-        PhosphorShellWidgetsQml PhosphorShellWidgetsQmlplugin
-        PhosphorThemeQml PhosphorThemeQmlplugin
-        PhosphorShellQml PhosphorShellQmlplugin
+        PhosphorShellPicker::PhosphorShellPickerQml PhosphorShellPickerQmlplugin
+        PhosphorShellWidgets::PhosphorShellWidgetsQml PhosphorShellWidgetsQmlplugin
+        PhosphorTheme::PhosphorThemeQml PhosphorThemeQmlplugin
+        PhosphorShell::PhosphorShellQml PhosphorShellQmlplugin
         lambent_shell lambent_shellplugin
     )
     add_test(NAME test_shell_appearance_entry COMMAND test_shell_appearance_entry)
@@ -224,13 +224,13 @@ if(TARGET PhosphorShellBar::PhosphorShellBarQml AND TARGET PhosphorServiceNetwor
             Qt6::Qml
             Qt6::Quick
             PhosphorShell::PhosphorShell
-            PhosphorShellQml
+            PhosphorShell::PhosphorShellQml
             PhosphorShellQmlplugin
             PhosphorShellBar::PhosphorShellBarQml
             PhosphorShellBarQmlplugin
-            PhosphorShellWidgetsQml
+            PhosphorShellWidgets::PhosphorShellWidgetsQml
             PhosphorShellWidgetsQmlplugin
-            PhosphorThemeQml
+            PhosphorTheme::PhosphorThemeQml
             PhosphorThemeQmlplugin
             PhosphorServiceNetwork::PhosphorServiceNetwork
             PhosphorServiceBluetooth::PhosphorServiceBluetooth
@@ -313,31 +313,31 @@ if(TARGET PhosphorShellBar::PhosphorShellBarQml AND TARGET PhosphorServiceNetwor
             PhosphorRegistry::PhosphorRegistry
             PhosphorShellBar::PhosphorShellBarQml
             PhosphorShellBarQmlplugin
-            PhosphorShellControlCenterQml
+            PhosphorShellControlCenter::PhosphorShellControlCenterQml
             PhosphorShellControlCenterQmlplugin
-            PhosphorShellOsdQml
+            PhosphorShellOsd::PhosphorShellOsdQml
             PhosphorShellOsdQmlplugin
-            PhosphorShellNotificationsQml
+            PhosphorShellNotifications::PhosphorShellNotificationsQml
             PhosphorShellNotificationsQmlplugin
-            PhosphorShellDashboardQml
+            PhosphorShellDashboard::PhosphorShellDashboardQml
             PhosphorShellDashboardQmlplugin
-            PhosphorShellLauncherQml
+            PhosphorShellLauncher::PhosphorShellLauncherQml
             PhosphorShellLauncherQmlplugin
-            PhosphorShellPowerQml
+            PhosphorShellPower::PhosphorShellPowerQml
             PhosphorShellPowerQmlplugin
-            PhosphorShellPickerQml
+            PhosphorShellPicker::PhosphorShellPickerQml
             PhosphorShellPickerQmlplugin
-            PhosphorShellPolkitQml
+            PhosphorShellPolkit::PhosphorShellPolkitQml
             PhosphorShellPolkitQmlplugin
-            PhosphorShellLockQml
+            PhosphorShellLock::PhosphorShellLockQml
             PhosphorShellLockQmlplugin
-            PhosphorShellWidgetsQml
+            PhosphorShellWidgets::PhosphorShellWidgetsQml
             PhosphorShellWidgetsQmlplugin
-            PhosphorShellQml
+            PhosphorShell::PhosphorShellQml
             PhosphorShellQmlplugin
             PhosphorPopout::PhosphorPopoutQml
             PhosphorPopoutQmlplugin
-            PhosphorThemeQml
+            PhosphorTheme::PhosphorThemeQml
             PhosphorThemeQmlplugin
             PhosphorServiceSni::PhosphorServiceSni
             PhosphorServiceIconTheme::PhosphorServiceIconTheme
@@ -388,12 +388,12 @@ if(TARGET PhosphorPopout::PhosphorPopoutQml AND TARGET PhosphorLayer::PhosphorLa
             PhosphorPopout::PhosphorPopout
             PhosphorPopout::PhosphorPopoutQml
             PhosphorPopoutQmlplugin
-            PhosphorThemeQml
+            PhosphorTheme::PhosphorThemeQml
             PhosphorThemeQmlplugin
             # PopoutHost imports Phosphor.Widgets for the DecorationSlot it
             # wraps its content frame in. Without the module the host does
             # not load and every open in this file is refused.
-            PhosphorShellWidgetsQml
+            PhosphorShellWidgets::PhosphorShellWidgetsQml
             PhosphorShellWidgetsQmlplugin
     )
     add_test(NAME test_layer_popout_transport COMMAND test_layer_popout_transport)
@@ -495,7 +495,7 @@ if(TARGET PhosphorShell::PhosphorShell AND TARGET PhosphorPopout::PhosphorPopout
             PhosphorPopoutQmlplugin
             PhosphorShellWidgets::PhosphorShellWidgetsQml
             PhosphorShellWidgetsQmlplugin
-            PhosphorThemeQml
+            PhosphorTheme::PhosphorThemeQml
             PhosphorThemeQmlplugin
             PhosphorRegistry::PhosphorRegistry
             PhosphorServiceIdle::PhosphorServiceIdle
