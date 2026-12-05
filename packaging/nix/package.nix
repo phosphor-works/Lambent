@@ -49,29 +49,29 @@ let
   # the sources of the Phosphor libraries below. Of the two, Lambent's own
   # build reads only the CMake modules of phosphor-libs.
   phosphorLibsArchive = {
-    name = "phosphor-libs-f07072a3f69096e65a25b95b7b69d52ccc88e1fe.tar.gz";
+    name = "phosphor-libs-3719a794fa6add4bce3169bbabd20dcc904f82bb.tar.gz";
     path = fetchurl {
-      url = "https://github.com/phosphor-works/phosphor-libs/archive/f07072a3f69096e65a25b95b7b69d52ccc88e1fe.tar.gz";
-      # sha256 77c9c6ab07f4dc2e2af5e115ce4b8c0808bb3900a2a39e798fabc9b08550bae9
-      hash = "sha256-d8nGqwf03C4q9eEVzkuMCAi7OQCio555j6vJsIVQuuk=";
+      url = "https://github.com/phosphor-works/phosphor-libs/archive/3719a794fa6add4bce3169bbabd20dcc904f82bb.tar.gz";
+      # sha256 489a24837fbcc9eff703bb23ba56176d1a7180c2321ec25a9097ac0d4ab890eb
+      hash = "sha256-SJokg3+8ye/3A7sjulYXbRpxgMIyHsJakJesDUq4kOs=";
     };
   };
   phosphorShellLibsArchive = {
-    name = "phosphor-shell-libs-4a1e9bd76b0f46ea87423a93ef47e2656fbe2b50.tar.gz";
+    name = "phosphor-shell-libs-ddbf124d6d53d566deb17dbb326925ba2e8cbeb7.tar.gz";
     path = fetchurl {
-      url = "https://github.com/phosphor-works/phosphor-shell-libs/archive/4a1e9bd76b0f46ea87423a93ef47e2656fbe2b50.tar.gz";
-      # sha256 89fa4c15c06d53bb839eb3ffd76701c0e2e0fb09e8631f689fd032fe0605160e
-      hash = "sha256-ifpMFcBtU7uDnrP/12cBwOLg+wnoYx9on9Ay/gYFFg4=";
+      url = "https://github.com/phosphor-works/phosphor-shell-libs/archive/ddbf124d6d53d566deb17dbb326925ba2e8cbeb7.tar.gz";
+      # sha256 3f0bee4589acd00d2a339961fb98a8ae301d4f7c23ba820338899f9bead4a8a1
+      hash = "sha256-PwvuRYms0A0qM5lh+5iorjAdT3wjuoIDOImfm+rUqKE=";
     };
   };
   depsArchives = linkFarm "lambent-deps-archives" [
     phosphorLibsArchive
     {
-      name = "phosphor-shader-packs-45011e148981bfdb9ba6990786bbad9009c4bcc1.tar.gz";
+      name = "phosphor-shader-packs-cd6bab31f2c82ea284984ceb216c696ca9f76107.tar.gz";
       path = fetchurl {
-        url = "https://github.com/phosphor-works/phosphor-shader-packs/archive/45011e148981bfdb9ba6990786bbad9009c4bcc1.tar.gz";
-        # sha256 2f26ca8acb25fb64600909f95edccbbcf3c149c172a1ce35d37a850bf8c528a2
-        hash = "sha256-LybKissl+2RgCQn5XtzLvPPBScFyoc4103qFC/jFKKI=";
+        url = "https://github.com/phosphor-works/phosphor-shader-packs/archive/cd6bab31f2c82ea284984ceb216c696ca9f76107.tar.gz";
+        # sha256 bd8d6feafe05118f369c243cdbc94082f7d74570d9d198ed07af6e9a1d1dddea
+        hash = "sha256-vY1v6v4FEY82nCQ828lAgvfXRXDZ0ZjtB69umh0d3eo=";
       };
     }
     {
