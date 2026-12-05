@@ -47,28 +47,28 @@ set(LAMBENT_DEPS phosphor-libs phosphor-shell-libs phosphor-shader-packs brandin
 
 # The phosphor-libs commit (LGPL-2.1-or-later, phosphor-works/phosphor-libs).
 # A commit, not a release, so VERSION is the commit hash.
-set(LAMBENT_DEP_phosphor-libs_VERSION "f07072a3f69096e65a25b95b7b69d52ccc88e1fe")
-set(LAMBENT_DEP_phosphor-libs_URL "https://github.com/phosphor-works/phosphor-libs/archive/f07072a3f69096e65a25b95b7b69d52ccc88e1fe.tar.gz")
-set(LAMBENT_DEP_phosphor-libs_FILE "phosphor-libs-f07072a3f69096e65a25b95b7b69d52ccc88e1fe.tar.gz")
-set(LAMBENT_DEP_phosphor-libs_SHA256 "77c9c6ab07f4dc2e2af5e115ce4b8c0808bb3900a2a39e798fabc9b08550bae9")
+set(LAMBENT_DEP_phosphor-libs_VERSION "3719a794fa6add4bce3169bbabd20dcc904f82bb")
+set(LAMBENT_DEP_phosphor-libs_URL "https://github.com/phosphor-works/phosphor-libs/archive/3719a794fa6add4bce3169bbabd20dcc904f82bb.tar.gz")
+set(LAMBENT_DEP_phosphor-libs_FILE "phosphor-libs-3719a794fa6add4bce3169bbabd20dcc904f82bb.tar.gz")
+set(LAMBENT_DEP_phosphor-libs_SHA256 "489a24837fbcc9eff703bb23ba56176d1a7180c2321ec25a9097ac0d4ab890eb")
 
 # The phosphor-shell-libs commit (LGPL-2.1-or-later,
 # phosphor-works/phosphor-shell-libs): the theme, popout and Phosphor.* surface
 # libraries and the system service libraries the shell is built from. Added
 # after phosphor-libs, so the phosphor-libs pin above is the one it uses.
-set(LAMBENT_DEP_phosphor-shell-libs_VERSION "4a1e9bd76b0f46ea87423a93ef47e2656fbe2b50")
-set(LAMBENT_DEP_phosphor-shell-libs_URL "https://github.com/phosphor-works/phosphor-shell-libs/archive/4a1e9bd76b0f46ea87423a93ef47e2656fbe2b50.tar.gz")
-set(LAMBENT_DEP_phosphor-shell-libs_FILE "phosphor-shell-libs-4a1e9bd76b0f46ea87423a93ef47e2656fbe2b50.tar.gz")
-set(LAMBENT_DEP_phosphor-shell-libs_SHA256 "89fa4c15c06d53bb839eb3ffd76701c0e2e0fb09e8631f689fd032fe0605160e")
+set(LAMBENT_DEP_phosphor-shell-libs_VERSION "ddbf124d6d53d566deb17dbb326925ba2e8cbeb7")
+set(LAMBENT_DEP_phosphor-shell-libs_URL "https://github.com/phosphor-works/phosphor-shell-libs/archive/ddbf124d6d53d566deb17dbb326925ba2e8cbeb7.tar.gz")
+set(LAMBENT_DEP_phosphor-shell-libs_FILE "phosphor-shell-libs-ddbf124d6d53d566deb17dbb326925ba2e8cbeb7.tar.gz")
+set(LAMBENT_DEP_phosphor-shell-libs_SHA256 "3f0bee4589acd00d2a339961fb98a8ae301d4f7c23ba820338899f9bead4a8a1")
 
 # The phosphor-shader-packs commit (LGPL-2.1-or-later with some GPL-3.0-or-later
 # shaders, phosphor-works/phosphor-shader-packs): the surface decoration packs
 # the shell's chrome draws, installed from it with its
 # cmake/PhosphorShaderPacks.cmake. A commit, so VERSION is the commit hash.
-set(LAMBENT_DEP_phosphor-shader-packs_VERSION "45011e148981bfdb9ba6990786bbad9009c4bcc1")
-set(LAMBENT_DEP_phosphor-shader-packs_URL "https://github.com/phosphor-works/phosphor-shader-packs/archive/45011e148981bfdb9ba6990786bbad9009c4bcc1.tar.gz")
-set(LAMBENT_DEP_phosphor-shader-packs_FILE "phosphor-shader-packs-45011e148981bfdb9ba6990786bbad9009c4bcc1.tar.gz")
-set(LAMBENT_DEP_phosphor-shader-packs_SHA256 "2f26ca8acb25fb64600909f95edccbbcf3c149c172a1ce35d37a850bf8c528a2")
+set(LAMBENT_DEP_phosphor-shader-packs_VERSION "cd6bab31f2c82ea284984ceb216c696ca9f76107")
+set(LAMBENT_DEP_phosphor-shader-packs_URL "https://github.com/phosphor-works/phosphor-shader-packs/archive/cd6bab31f2c82ea284984ceb216c696ca9f76107.tar.gz")
+set(LAMBENT_DEP_phosphor-shader-packs_FILE "phosphor-shader-packs-cd6bab31f2c82ea284984ceb216c696ca9f76107.tar.gz")
+set(LAMBENT_DEP_phosphor-shader-packs_SHA256 "bd8d6feafe05118f369c243cdbc94082f7d74570d9d198ed07af6e9a1d1dddea")
 
 # The suite's branding release (CC-BY-SA-4.0, phosphor-works/branding): Lambent's
 # icon, installed from it with its cmake/PhosphorBranding.cmake.
