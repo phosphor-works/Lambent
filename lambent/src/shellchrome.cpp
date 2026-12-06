@@ -5,7 +5,6 @@
 #include <PhosphorPaths/SuiteDirectories.h>
 #include <PhosphorProtocol/ServiceConstants.h>
 #include <PhosphorSurface/DecorationProfile.h>
-#include <PhosphorSurface/DecorationSupportedPaths.h>
 #include <PhosphorSurface/SurfaceChainCompose.h>
 #include <PhosphorSurface/SurfacePackLocation.h>
 #include <PhosphorSurface/SurfaceShaderEffect.h>

@@ -86,6 +86,7 @@ add_executable(lambent
     src/shellmotion.cpp
     src/ShellChrome.h
     src/shellchrome.cpp
+    src/ShellDecorationSurfaces.h
     # The launcher's registry owner: built-in providers, the model the
     # launcher popout binds, and the clipboard + Toplevels services the
     # providers read that nothing else in the shell owns yet.
