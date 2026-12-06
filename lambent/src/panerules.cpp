@@ -5,8 +5,8 @@
 
 #include <PhosphorProtocol/ClientHelpers.h>
 #include <PhosphorProtocol/ServiceConstants.h>
-#include <PhosphorRules/ActionParams.h>
-#include <PhosphorRules/ActionTypes.h>
+#include <PhosphorEngineRules/ActionParams.h>
+#include <PhosphorEngineRules/ActionTypes.h>
 #include <PhosphorRules/MatchExpression.h>
 #include <PhosphorRules/MatchTypes.h>
 #include <PhosphorRules/RuleAction.h>
@@ -50,6 +50,7 @@ int defaultZone()
 PhosphorRules::Rule controlCenterRule(const QString& appId, int zoneNumber)
 {
     using namespace PhosphorRules;
+    using namespace PhosphorEngineRules;
 
     Rule rule;
     rule.id = ruleIdFor(appId);

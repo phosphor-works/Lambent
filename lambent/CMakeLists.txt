@@ -229,9 +229,11 @@ target_link_libraries(lambent
         # under XDG paths, ShellLoader falls back to qrc:/qt/qml/Lambent/Shell
         # so the binary works without the optional DATADIR install.
         lambent_shellplugin
-        # The pane rule is built with the rules library's own types
-        # and seeded over org.phosphor_works.Placement.Rules.
+        # The pane rule is built with the rules library's own types and the
+        # placement vocabulary of phosphor-engine-rules, and seeded over
+        # org.phosphor_works.Placement.Rules.
         PhosphorRules::PhosphorRules
+        PhosphorEngineRules::PhosphorEngineRules
         PhosphorProtocol::PhosphorProtocol
         Qt6::Core
         Qt6::Gui

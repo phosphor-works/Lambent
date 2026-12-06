@@ -43,23 +43,34 @@
 include_guard(GLOBAL)
 
 # ─── Pins ────────────────────────────────────────────────────────────────────
-set(LAMBENT_DEPS phosphor-libs phosphor-shell-libs phosphor-shader-packs branding)
+set(LAMBENT_DEPS phosphor-libs phosphor-shell-libs phosphor-engine-libs phosphor-shader-packs branding)
 
 # The phosphor-libs commit (LGPL-2.1-or-later, phosphor-works/phosphor-libs).
 # A commit, not a release, so VERSION is the commit hash.
-set(LAMBENT_DEP_phosphor-libs_VERSION "3719a794fa6add4bce3169bbabd20dcc904f82bb")
-set(LAMBENT_DEP_phosphor-libs_URL "https://github.com/phosphor-works/phosphor-libs/archive/3719a794fa6add4bce3169bbabd20dcc904f82bb.tar.gz")
-set(LAMBENT_DEP_phosphor-libs_FILE "phosphor-libs-3719a794fa6add4bce3169bbabd20dcc904f82bb.tar.gz")
-set(LAMBENT_DEP_phosphor-libs_SHA256 "489a24837fbcc9eff703bb23ba56176d1a7180c2321ec25a9097ac0d4ab890eb")
+set(LAMBENT_DEP_phosphor-libs_VERSION "d95d4f6521f3d65848e313466803f123a1d1a008")
+set(LAMBENT_DEP_phosphor-libs_URL "https://github.com/phosphor-works/phosphor-libs/archive/d95d4f6521f3d65848e313466803f123a1d1a008.tar.gz")
+set(LAMBENT_DEP_phosphor-libs_FILE "phosphor-libs-d95d4f6521f3d65848e313466803f123a1d1a008.tar.gz")
+set(LAMBENT_DEP_phosphor-libs_SHA256 "c9007f3eef6cbf40aae94d5c7be09f84dfdccd7267586e7f80c01f2ec3e4a84b")
 
 # The phosphor-shell-libs commit (LGPL-2.1-or-later,
 # phosphor-works/phosphor-shell-libs): the theme, popout and Phosphor.* surface
 # libraries and the system service libraries the shell is built from. Added
 # after phosphor-libs, so the phosphor-libs pin above is the one it uses.
-set(LAMBENT_DEP_phosphor-shell-libs_VERSION "ddbf124d6d53d566deb17dbb326925ba2e8cbeb7")
-set(LAMBENT_DEP_phosphor-shell-libs_URL "https://github.com/phosphor-works/phosphor-shell-libs/archive/ddbf124d6d53d566deb17dbb326925ba2e8cbeb7.tar.gz")
-set(LAMBENT_DEP_phosphor-shell-libs_FILE "phosphor-shell-libs-ddbf124d6d53d566deb17dbb326925ba2e8cbeb7.tar.gz")
-set(LAMBENT_DEP_phosphor-shell-libs_SHA256 "3f0bee4589acd00d2a339961fb98a8ae301d4f7c23ba820338899f9bead4a8a1")
+set(LAMBENT_DEP_phosphor-shell-libs_VERSION "212c28775cded7cda6589ecca8f707b41073bc12")
+set(LAMBENT_DEP_phosphor-shell-libs_URL "https://github.com/phosphor-works/phosphor-shell-libs/archive/212c28775cded7cda6589ecca8f707b41073bc12.tar.gz")
+set(LAMBENT_DEP_phosphor-shell-libs_FILE "phosphor-shell-libs-212c28775cded7cda6589ecca8f707b41073bc12.tar.gz")
+set(LAMBENT_DEP_phosphor-shell-libs_SHA256 "ee82486d9753adbb140fee25494722c043efc477915f0d04d641e0fd57ec0f65")
+
+# The phosphor-engine-libs commit (LGPL-2.1-or-later,
+# phosphor-works/phosphor-engine-libs). Lambent builds only its
+# libs/phosphor-engine-rules, the rule action vocabulary of the placement
+# engines, for the pane rules that it seeds into the placement host. That
+# library needs only phosphor-libs, and the phosphor-libs pin above is the one
+# it uses. A commit, so VERSION is the commit hash.
+set(LAMBENT_DEP_phosphor-engine-libs_VERSION "fa62c7dea170471fa41ff6faf0333f86652d34d7")
+set(LAMBENT_DEP_phosphor-engine-libs_URL "https://github.com/phosphor-works/phosphor-engine-libs/archive/fa62c7dea170471fa41ff6faf0333f86652d34d7.tar.gz")
+set(LAMBENT_DEP_phosphor-engine-libs_FILE "phosphor-engine-libs-fa62c7dea170471fa41ff6faf0333f86652d34d7.tar.gz")
+set(LAMBENT_DEP_phosphor-engine-libs_SHA256 "c3f1d9abf5d85af5615fe4c853e4d6c2a50e38da524ebeed297770291a443c24")
 
 # The phosphor-shader-packs commit (LGPL-2.1-or-later with some GPL-3.0-or-later
 # shaders, phosphor-works/phosphor-shader-packs): the surface decoration packs
@@ -280,7 +291,9 @@ set(LAMBENT_SHELL_LIBS_PACKAGES
 # Adds phosphor-libs, then phosphor-shell-libs, as subprojects, so every
 # find_package and target_link_libraries call for a Phosphor library resolves
 # to their targets. phosphor-shell-libs finds phosphor-libs already added and
-# uses it. Leaves phosphor-libs_SOURCE_DIR, phosphor-shell-libs_SOURCE_DIR and
+# uses it. Then adds libs/phosphor-engine-rules of the pinned phosphor-engine-libs
+# tree, the rule vocabulary, over that phosphor-libs.
+# Leaves phosphor-libs_SOURCE_DIR, phosphor-shell-libs_SOURCE_DIR and
 # their _BINARY_DIR set in the caller's scope, and the library tree's helper
 # modules (PhosphorTestIsolation, PhosphorTestPch) on CMAKE_MODULE_PATH. Call it
 # from the top-level CMakeLists, once ECM, Qt and the compile definitions every
@@ -327,4 +340,10 @@ macro(lambent_add_phosphor_libraries)
         endif()
     endif()
     list(APPEND CMAKE_MODULE_PATH "${PHOSPHOR_LIBS_CMAKE_DIR}")
+    # The rule action vocabulary, from the pinned phosphor-engine-libs tree:
+    # only its libs/phosphor-engine-rules directory, which configures on its
+    # own over the phosphor-libs added or found above. Its tests stay off.
+    lambent_fetch_dependency(phosphor-engine-libs)
+    add_subdirectory("${phosphor-engine-libs_SOURCE_DIR}/libs/phosphor-engine-rules"
+                     "${CMAKE_BINARY_DIR}/_deps/phosphor-engine-rules-build")
 endmacro()
