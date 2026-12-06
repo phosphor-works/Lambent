@@ -102,7 +102,7 @@ void TestPanelOpenCost::initTestCase()
     // The static QML modules are laid out under the build tree's qml/ root.
     m_engine->addImportPath(QStringLiteral(LAMBENT_QML_IMPORT_DIR));
 
-    if (qEnvironmentVariableIsSet("PZ_WARM_CHROME")) {
+    if (qEnvironmentVariableIsSet("LAMBENT_WARM_CHROME")) {
         // Instantiate the shared chrome once, so the per-panel numbers
         // below exclude compiling PanelFrame and its atoms. Comparing a run
         // with and without this says how much of a panel's first open is
