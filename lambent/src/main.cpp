@@ -18,6 +18,7 @@
 #include "PolkitController.h"
 #include "RoutingPopoutTransport.h"
 #include "ShellChrome.h"
+#include "ShellDecorationSurfaces.h"
 #include "ShellEffects.h"
 #include "ShellMotion.h"
 #include "SocketPopoutTransport.h"
@@ -144,6 +145,9 @@ int main(int argc, char* argv[])
     // decoration packs where phosphor-shader-packs installs them for every
     // app. Set before anything creates the stores or QML resolves a pack.
     PhosphorSurfaceShaders::setSurfacePackDataSubdir(QStringLiteral(LAMBENT_SURFACE_PACKS_DATA_SUBDIR));
+    // The surfaces the shell decorates, before ShellChrome parses the
+    // daemon's tree and drops an override at a path it does not know.
+    PhosphorShellApp::registerShellDecorationSurfaces();
     PhosphorTheme::AppearanceStore::setSingletonPath(PhosphorPaths::appConfigDir()
                                                      + QStringLiteral("/appearance.json"));
     PhosphorShellPicker::AppearanceLibrary::setSingletonDirectory(PhosphorPaths::appDataDir()

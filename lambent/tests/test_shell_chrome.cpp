@@ -6,9 +6,10 @@
 // surface's enabled chain, against the pinned phosphor-shader-packs tree (LAMBENT_SURFACE_PACKS_DIR).
 
 #include "ShellChrome.h"
+#include "ShellDecorationSurfaces.h"
 
 #include <PhosphorShaders/ShaderPresetStore.h>
-#include <PhosphorSurface/DecorationSupportedPaths.h>
+#include <PhosphorSurface/DecorationSurfaceRegistry.h>
 #include <PhosphorTheme/AppearanceStore.h>
 
 #include <QDir>
@@ -132,6 +133,60 @@ private Q_SLOTS:
     void initTestCase()
     {
         QVERIFY2(QDir(QStringLiteral(LAMBENT_SURFACE_PACKS_DIR)).exists(), "bundled surface packs not found");
+        // As main() does, before ShellChrome parses a tree.
+        registerShellDecorationSurfaces();
+    }
+
+    /// The shell registers its own leaves under the `shell` root of the
+    /// library, and nothing else: the library holds no shell leaf.
+    void theShellRegistersItsLeavesUnderTheIsolatedShellRoot()
+    {
+        QList<DecorationSurface> expected = builtInDecorationSurfaces();
+        for (const QString& leaf : shellDecorationLeafPaths())
+            expected.append(DecorationSurface{leaf});
+        QCOMPARE(registeredDecorationSurfaces(), expected);
+        QCOMPARE(shellDecorationLeafPaths().size(), 7);
+        for (const QString& leaf : shellDecorationLeafPaths()) {
+            QVERIFY2(decorationSurfaceSupported(leaf), qPrintable(leaf));
+            QVERIFY2(decorationPathIsBaselineIsolated(leaf), qPrintable(leaf));
+            QCOMPARE(decorationParentPath(leaf), decorationShellPhosphorRootPath());
+        }
+        QVERIFY(decorationSurfaceSupported(decorationShellPhosphorRootPath()));
+    }
+
+    /// Each shell path of the old fixed table of phosphor-surface resolves as
+    /// it did. The expected values were generated with that table.
+    void theShellPathsResolveAsWithTheOldFixedTable()
+    {
+        const QJsonObject tree = QJsonDocument::fromJson(R"json({
+            "baseline": {"chain": ["base"], "parameters": {"base": {"k": 0}}},
+            "overrides": [
+                {"path": "window", "profile": {"chain": ["w"]}},
+                {"path": "shell", "profile": {"parameters": {"s": {"k": 2}}}},
+                {"path": "shell.panel", "profile": {"chain": ["sp"]}},
+                {"path": "shell.phosphor", "profile": {"chain": ["sph"]}},
+                {"path": "shell.phosphor.osd", "profile": {"chain": ["spo"], "disabledPacks": ["sph"]}}
+            ]})json")
+                                     .object();
+        const DecorationProfileTree parsed = DecorationProfileTree::fromJson(tree);
+        const auto expected = [](const QString& chain, const QStringList& disabled) {
+            return QJsonObject{{QStringLiteral("chain"), QJsonArray{chain}},
+                               {QStringLiteral("disabledPacks"), QJsonArray::fromStringList(disabled)},
+                               {QStringLiteral("parameters"),
+                                QJsonObject{{QStringLiteral("s"), QJsonObject{{QStringLiteral("k"), 2}}}}},
+                               {QStringLiteral("presetIds"), QJsonObject{}}};
+        };
+        for (const QString& path : {decorationShellPhosphorRootPath(), decorationShellPhosphorBarPath(),
+                                    decorationShellPhosphorPopoutPath(), decorationShellPhosphorNotificationPath(),
+                                    decorationShellPhosphorPickerPath(), decorationShellPhosphorLockPath()}) {
+            QCOMPARE(parsed.resolve(path).toJson(), expected(QStringLiteral("sph"), {}));
+        }
+        QCOMPARE(parsed.resolve(decorationShellPhosphorOsdPath()).toJson(),
+                 expected(QStringLiteral("spo"), {QStringLiteral("sph")}));
+        // The shell keeps only its own family of the tree.
+        QCOMPARE(parsed.overriddenPaths(),
+                 (QStringList{QStringLiteral("shell"), QStringLiteral("shell.phosphor"),
+                              QStringLiteral("shell.phosphor.osd")}));
     }
 
     // writeSurfacePreset() drops JSON into the target's XDG_DATA_HOME, which
