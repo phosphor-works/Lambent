@@ -33,7 +33,7 @@ jobs:
     permissions:
       actions: write
       contents: read
-    uses: phosphor-works/workspace/.github/workflows/cpp-ci.yml@v7
+    uses: phosphor-works/workspace/.github/workflows/cpp-ci.yml@ci-nix-daemon-workers
     with:
       pin-file: cmake/LambentDependencies.cmake
       # Run in the suite CI images of the packaging repository.
