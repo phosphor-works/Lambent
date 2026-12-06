@@ -500,6 +500,7 @@ if(TARGET PhosphorShell::PhosphorShell AND TARGET PhosphorPopout::PhosphorPopout
             PhosphorRegistry::PhosphorRegistry
             PhosphorServiceIdle::PhosphorServiceIdle
             PhosphorRules::PhosphorRules
+            PhosphorEngineRules::PhosphorEngineRules
             PhosphorProtocol::PhosphorProtocol
             phosphorshell_test_control_center
             phosphorshell_test_tile_factory
@@ -508,9 +509,10 @@ if(TARGET PhosphorShell::PhosphorShell AND TARGET PhosphorPopout::PhosphorPopout
 endif()
 
 # PaneRules: the shell's bundled window rule for the control-center pane.
-# Validates against the real action registry, so it links phosphor-rules;
-# the seeding path is D-Bus and not exercised here.
-if(TARGET PhosphorRules::PhosphorRules AND TARGET PhosphorProtocol::PhosphorProtocol)
+# Validates against the real action registry, with the placement vocabulary
+# of phosphor-engine-rules registered; the seeding path is D-Bus and not
+# exercised here.
+if(TARGET PhosphorEngineRules::PhosphorEngineRules AND TARGET PhosphorProtocol::PhosphorProtocol)
     add_executable(test_pane_rules
         test_pane_rules.cpp
         ${LAMBENT_SOURCE_DIR}/src/PaneRules.h
@@ -523,6 +525,7 @@ if(TARGET PhosphorRules::PhosphorRules AND TARGET PhosphorProtocol::PhosphorProt
             Qt6::Core
             Qt6::DBus
             PhosphorRules::PhosphorRules
+            PhosphorEngineRules::PhosphorEngineRules
             PhosphorProtocol::PhosphorProtocol
     )
     add_test(NAME test_pane_rules COMMAND test_pane_rules)

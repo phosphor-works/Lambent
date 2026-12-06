@@ -39,8 +39,9 @@
 }:
 
 let
-  # The phosphor-libs, phosphor-shell-libs and phosphor-shader-packs commits
-  # and the branding release cmake/LambentDependencies.cmake pins. The sandbox
+  # The phosphor-libs, phosphor-shell-libs, phosphor-engine-libs and
+  # phosphor-shader-packs commits and the branding release
+  # cmake/LambentDependencies.cmake pins. The sandbox
   # has no network, so they are fetched here as fixed-output derivations.
   # CMake takes them as one directory (PHOSPHOR_DEPS_ARCHIVES), each under the
   # FILE name its pin gives it, and checks each against the pin's hash again
@@ -49,23 +50,33 @@ let
   # the sources of the Phosphor libraries below. Of the two, Lambent's own
   # build reads only the CMake modules of phosphor-libs.
   phosphorLibsArchive = {
-    name = "phosphor-libs-3719a794fa6add4bce3169bbabd20dcc904f82bb.tar.gz";
+    name = "phosphor-libs-d95d4f6521f3d65848e313466803f123a1d1a008.tar.gz";
     path = fetchurl {
-      url = "https://github.com/phosphor-works/phosphor-libs/archive/3719a794fa6add4bce3169bbabd20dcc904f82bb.tar.gz";
-      # sha256 489a24837fbcc9eff703bb23ba56176d1a7180c2321ec25a9097ac0d4ab890eb
-      hash = "sha256-SJokg3+8ye/3A7sjulYXbRpxgMIyHsJakJesDUq4kOs=";
+      url = "https://github.com/phosphor-works/phosphor-libs/archive/d95d4f6521f3d65848e313466803f123a1d1a008.tar.gz";
+      # sha256 c9007f3eef6cbf40aae94d5c7be09f84dfdccd7267586e7f80c01f2ec3e4a84b
+      hash = "sha256-yQB/Pu9sv0Cq6U1ce+CfhN/czXJnWG5/gMAfLsPkqEs=";
     };
   };
   phosphorShellLibsArchive = {
-    name = "phosphor-shell-libs-ddbf124d6d53d566deb17dbb326925ba2e8cbeb7.tar.gz";
+    name = "phosphor-shell-libs-212c28775cded7cda6589ecca8f707b41073bc12.tar.gz";
     path = fetchurl {
-      url = "https://github.com/phosphor-works/phosphor-shell-libs/archive/ddbf124d6d53d566deb17dbb326925ba2e8cbeb7.tar.gz";
-      # sha256 3f0bee4589acd00d2a339961fb98a8ae301d4f7c23ba820338899f9bead4a8a1
-      hash = "sha256-PwvuRYms0A0qM5lh+5iorjAdT3wjuoIDOImfm+rUqKE=";
+      url = "https://github.com/phosphor-works/phosphor-shell-libs/archive/212c28775cded7cda6589ecca8f707b41073bc12.tar.gz";
+      # sha256 ee82486d9753adbb140fee25494722c043efc477915f0d04d641e0fd57ec0f65
+      hash = "sha256-7oJIbZdTrbsUD+4lSUciwEPvxHeRXw0E1kHg/VfsD2U=";
     };
   };
   depsArchives = linkFarm "lambent-deps-archives" [
     phosphorLibsArchive
+    {
+      # Only its libs/phosphor-engine-rules is built: the rule vocabulary of
+      # the pane rules.
+      name = "phosphor-engine-libs-fa62c7dea170471fa41ff6faf0333f86652d34d7.tar.gz";
+      path = fetchurl {
+        url = "https://github.com/phosphor-works/phosphor-engine-libs/archive/fa62c7dea170471fa41ff6faf0333f86652d34d7.tar.gz";
+        # sha256 c3f1d9abf5d85af5615fe4c853e4d6c2a50e38da524ebeed297770291a443c24
+        hash = "sha256-w/HZq/XYWvVhX+TIU+TWwqUOONpSTr7tKXdwKRpEPCQ=";
+      };
+    }
     {
       name = "phosphor-shader-packs-cd6bab31f2c82ea284984ceb216c696ca9f76107.tar.gz";
       path = fetchurl {

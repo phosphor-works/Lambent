@@ -9,8 +9,9 @@
 
 #include "PaneRules.h"
 
-#include <PhosphorRules/ActionParams.h>
-#include <PhosphorRules/ActionTypes.h>
+#include <PhosphorEngineRules/ActionParams.h>
+#include <PhosphorEngineRules/ActionTypes.h>
+#include <PhosphorEngineRules/Registration.h>
 #include <PhosphorRules/Rule.h>
 #include <PhosphorRules/WindowQuery.h>
 
@@ -19,6 +20,7 @@
 #include <QtTest/QtTest>
 
 using namespace PhosphorRules;
+using namespace PhosphorEngineRules;
 using namespace PhosphorShellApp;
 
 namespace {
@@ -30,6 +32,7 @@ class TestPaneRules : public QObject
     Q_OBJECT
 
 private Q_SLOTS:
+    void initTestCase();
     void ruleIdIsStableAndPerAppId();
     void controlCenterRuleIsValidAndManaged();
     void controlCenterRuleMatchesOnlyThePane();
@@ -37,6 +40,13 @@ private Q_SLOTS:
     void controlCenterRuleTakesTheZoneItIsGiven();
     void roundTripsThroughJson();
 };
+
+/// The daemon registers the placement vocabulary before it loads a rule, and
+/// the pane rule carries only placement actions.
+void TestPaneRules::initTestCase()
+{
+    registerPlacementActions(ActionRegistry::instance());
+}
 
 void TestPaneRules::ruleIdIsStableAndPerAppId()
 {
