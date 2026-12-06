@@ -343,7 +343,11 @@ macro(lambent_add_phosphor_libraries)
     # The rule action vocabulary, from the pinned phosphor-engine-libs tree:
     # only its libs/phosphor-engine-rules directory, which configures on its
     # own over the phosphor-libs added or found above. Its tests stay off.
-    lambent_fetch_dependency(phosphor-engine-libs)
-    add_subdirectory("${phosphor-engine-libs_SOURCE_DIR}/libs/phosphor-engine-rules"
-                     "${CMAKE_BINARY_DIR}/_deps/phosphor-engine-rules-build")
+    # A tree that already added phosphor-engine-libs (the workspace superbuild,
+    # where another app adds it first) has the target: use that one.
+    if(NOT TARGET PhosphorEngineRules)
+        lambent_fetch_dependency(phosphor-engine-libs)
+        add_subdirectory("${phosphor-engine-libs_SOURCE_DIR}/libs/phosphor-engine-rules"
+                         "${CMAKE_BINARY_DIR}/_deps/phosphor-engine-rules-build")
+    endif()
 endmacro()
