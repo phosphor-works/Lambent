@@ -162,6 +162,13 @@ if(BUILD_TESTING AND ENABLE_PCH)
     phosphor_share_test_pch()
 endif()
 
+# Every test of this tree runs with the test isolation of phosphor-libs.
+# Last, so that it sees every test.
+if(BUILD_TESTING)
+    include(PhosphorTestIsolation)
+    phosphor_check_test_isolation()
+endif()
+
 feature_summary(WHAT REQUIRED_PACKAGES_FOUND REQUIRED_PACKAGES_NOT_FOUND
                      OPTIONAL_PACKAGES_FOUND OPTIONAL_PACKAGES_NOT_FOUND
                 FATAL_ON_MISSING_REQUIRED_PACKAGES)
