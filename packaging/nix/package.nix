@@ -50,19 +50,19 @@ let
   # the sources of the Phosphor libraries below. Of the two, Lambent's own
   # build reads only the CMake modules of phosphor-libs.
   phosphorLibsArchive = {
-    name = "phosphor-libs-9bca6c5bdfd034d26f35fb3e9eef5a764c47fd81.tar.gz";
+    name = "phosphor-libs-71dcca484a2dcd7cc8f3c5c8b28df25369382c57.tar.gz";
     path = fetchurl {
-      url = "https://github.com/phosphor-works/phosphor-libs/archive/9bca6c5bdfd034d26f35fb3e9eef5a764c47fd81.tar.gz";
-      # sha256 b6e67a683e34a52aefb0f89b9048d19d50e8efae998c75e2dc7bcc35bf872f57
-      hash = "sha256-tuZ6aD40pSrvsPibkEjRnVDo766ZjHXi3HvMNb+HL1c=";
+      url = "https://github.com/phosphor-works/phosphor-libs/archive/71dcca484a2dcd7cc8f3c5c8b28df25369382c57.tar.gz";
+      # sha256 be59af8f02b7f35629029af8fd8f1ef4ead0adea9de8ac127d542904bfc4182f
+      hash = "sha256-vlmvjwK381YpApr4/Y8e9OrQreqd6KwSfVQpBL/EGC8=";
     };
   };
   phosphorShellLibsArchive = {
-    name = "phosphor-shell-libs-e81015bdb288ca845a5c6a1eacb26296f2368181.tar.gz";
+    name = "phosphor-shell-libs-00db393baa2ff6199508ca970aae995b8eb75ee3.tar.gz";
     path = fetchurl {
-      url = "https://github.com/phosphor-works/phosphor-shell-libs/archive/e81015bdb288ca845a5c6a1eacb26296f2368181.tar.gz";
-      # sha256 9dfd5b46270495dbd30d5016baa8000c2245b09b8c765acb9ea33c6eeae316fa
-      hash = "sha256-nf1bRicEldvTDVAWuqgADCJFsJuMdlrLnqM8burjFvo=";
+      url = "https://github.com/phosphor-works/phosphor-shell-libs/archive/00db393baa2ff6199508ca970aae995b8eb75ee3.tar.gz";
+      # sha256 fbcbc04314c296e8069b046640e9b7e1367a9a880837b163b43f95d0ef11c788
+      hash = "sha256-+8vAQxTClugGmwRmQOm34TZ6mogIN7FjtD+V0O8Rx4g=";
     };
   };
   depsArchives = linkFarm "lambent-deps-archives" [
@@ -70,11 +70,11 @@ let
     {
       # Only its libs/phosphor-engine-rules is built: the rule vocabulary of
       # the pane rules.
-      name = "phosphor-engine-libs-a1b9686c2038b80a7e6d449a5980b69a4ca82354.tar.gz";
+      name = "phosphor-engine-libs-5a2c2292bd08a9831a360dd6990e0b082042411a.tar.gz";
       path = fetchurl {
-        url = "https://github.com/phosphor-works/phosphor-engine-libs/archive/a1b9686c2038b80a7e6d449a5980b69a4ca82354.tar.gz";
-        # sha256 c01d5481739ed2b6937dd3627e79274334f85eec60d07957deca7d5ee1a20ac8
-        hash = "sha256-wB1UgXOe0raTfdNifnknQzT4Xuxg0HlX3sp9XuGiCsg=";
+        url = "https://github.com/phosphor-works/phosphor-engine-libs/archive/5a2c2292bd08a9831a360dd6990e0b082042411a.tar.gz";
+        # sha256 ff4534e79abcc0efbf13177a122ba9bf6d13ddeda19e5535c22125c2a0878d45
+        hash = "sha256-/0U055q8wO+/Exd6Eiupv20T3e2hnlU1wiElwqCHjUU=";
       };
     }
     {
